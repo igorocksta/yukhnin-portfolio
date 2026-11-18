@@ -18,6 +18,7 @@ import { JOURNAL_POSTS, getLocalizedJournalPost } from '../data/journal';
 import { usePageTransition } from '../context/PageTransitionContext';
 import { useJournalLang } from '../context/JournalLanguageContext';
 import JournalLanguageSwitcher from '../components/JournalLanguageSwitcher';
+import PageSEO from '../components/PageSEO';
 
 const BASE_LIKES: Record<string, number> = {
   'post-1': 4,
@@ -88,16 +89,6 @@ export default function JournalArticle() {
     document.body.scrollTop = 0;
   }, [slug]);
 
-  // Update document title for SEO & bookmarking
-  useEffect(() => {
-    if (post) {
-      document.title = `${post.title} — Igor Yukhnin Journal`;
-    }
-    return () => {
-      document.title = 'Igor Yukhnin — Senior Product Designer';
-    };
-  }, [post]);
-
   const handleCopyLink = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
@@ -130,12 +121,42 @@ export default function JournalArticle() {
   const rawNextPost = JOURNAL_POSTS[(currentIndex + 1) % JOURNAL_POSTS.length];
   const nextPost = rawNextPost ? getLocalizedJournalPost(rawNextPost, language) : null;
 
+  const canonicalUrl = `https://yukhnindesign.work/journal/${post.slug}`;
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt || post.subtitle,
+    image: `https://yukhnindesign.work${encodeURI(post.image)}`,
+    mainEntityOfPage: canonicalUrl,
+    author: {
+      '@type': 'Person',
+      name: 'Igor Yukhnin',
+      url: 'https://yukhnindesign.work/',
+    },
+    publisher: {
+      '@type': 'Person',
+      name: 'Igor Yukhnin',
+      url: 'https://yukhnindesign.work/',
+    },
+  };
+
   return (
-    <article className="min-h-screen text-white pt-24 sm:pt-24 md:pt-[128px] pb-12 sm:pb-16 md:pb-[128px] lg:pb-[128px] xl:pb-[176px] relative overflow-hidden">
+    <article className="min-h-screen text-white pt-24 sm:pt-24 md:pt-[120px] pb-12 sm:pb-16 md:pb-[128px] lg:pb-[128px] xl:pb-[176px] relative overflow-hidden">
+      <PageSEO
+        title={`${post.title} — Igor Yukhnin Journal`}
+        description={post.excerpt || post.subtitle}
+        canonicalPath={`/journal/${post.slug}`}
+        ogType="article"
+        image={post.image}
+        keywords={post.tags.join(', ')}
+        jsonLdId="journal-article-jsonld"
+        jsonLd={articleJsonLd}
+      />
       <div className="container-custom relative z-10 max-w-5xl">
         
         {/* Top Navigation Row: Back to Journal + Language Switcher (eng / ukr) placed on opposite ends */}
-        <div className="mb-8 sm:mb-10 md:mb-[96px] flex items-center justify-between gap-4">
+        <div className="mb-8 sm:mb-10 md:mb-[104px] flex items-center justify-between gap-4">
           <Link
             to="/journal"
             onClick={(e) => {

@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useEffect } from 'react';
 import { TextReveal, EyebrowReveal, wordReveal } from '../components/TextReveal';
 import PhotoCarousel from '../components/PhotoCarousel';
+import PageSEO from '../components/PageSEO';
 import { usePageTransition } from '../context/PageTransitionContext';
 
 const eyebrowContainerVariants = {
@@ -115,7 +116,13 @@ export default function About() {
   }, []);
 
   return (
-    <div className="min-h-screen text-white pt-24 sm:pt-24 md:pt-[128px] pb-12 sm:pb-16 md:pb-[128px] lg:pb-[128px] xl:pb-[176px] relative overflow-hidden">
+    <div className="min-h-screen text-white pt-24 sm:pt-24 md:pt-[120px] pb-12 sm:pb-16 md:pb-[128px] lg:pb-[128px] xl:pb-[176px] relative overflow-hidden">
+      <PageSEO
+        title="About Igor Yukhnin — Senior Product Designer"
+        description="Berlin-based Senior Product Designer with 12+ years of experience across B2B SaaS, fintech, healthcare, and enterprise software. Exadel, Quest Software, Syntellis, and independent products."
+        canonicalPath="/about"
+        ogType="profile"
+      />
       <div className="container-custom relative z-10">
         
         {/* Back Link */}
@@ -123,7 +130,7 @@ export default function About() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="mb-8 sm:mb-10 md:mb-[96px]"
+          className="mb-8 sm:mb-10 md:mb-[104px]"
         >
           <Link 
             to="/" 

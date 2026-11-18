@@ -38,6 +38,69 @@ const projects = [
   }
 ];
 
+function escapeHtmlAttr(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function applySeoTags(baseHtml, options) {
+  const {
+    canonicalUrl,
+    pageTitle,
+    metaDescription,
+    imageUrl,
+    imageAlt,
+    ogType = 'website',
+    keywords,
+    structuredData
+  } = options;
+
+  const safeTitle = escapeHtmlAttr(pageTitle);
+  const safeDesc = escapeHtmlAttr(metaDescription);
+  const safeUrl = escapeHtmlAttr(canonicalUrl);
+  const safeImg = escapeHtmlAttr(imageUrl);
+  const safeAlt = escapeHtmlAttr(imageAlt || pageTitle);
+
+  let html = baseHtml;
+
+  // Replace Title & Canonical cleanly (no duplicate tags)
+  html = html.replace(/<title>.*?<\/title>/is, `<title>${safeTitle}</title>`);
+  html = html.replace(/<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/i, `<link rel="canonical" href="${safeUrl}" />`);
+
+  // Replace Primary Meta Tags
+  html = html.replace(/<meta\s+name=["']title["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="title" content="${safeTitle}" />`);
+  html = html.replace(/<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`);
+  if (keywords) {
+    html = html.replace(/<meta\s+name=["']keywords["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="keywords" content="${escapeHtmlAttr(keywords)}" />`);
+  }
+
+  // Replace Open Graph Tags in place
+  html = html.replace(/<meta\s+property=["']og:type["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:type" content="${ogType}" />`);
+  html = html.replace(/<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:url" content="${safeUrl}" />`);
+  html = html.replace(/<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`);
+  html = html.replace(/<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`);
+  html = html.replace(/<meta\s+property=["']og:image["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:image" content="${safeImg}" />`);
+  html = html.replace(/<meta\s+property=["']og:image:secure_url["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:image:secure_url" content="${safeImg}" />`);
+  html = html.replace(/<meta\s+property=["']og:image:alt["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:image:alt" content="${safeAlt}" />`);
+
+  // Replace Twitter Tags (supports name= or property=)
+  html = html.replace(/<meta\s+(?:name|property)=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`);
+  html = html.replace(/<meta\s+(?:name|property)=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`);
+  html = html.replace(/<meta\s+(?:name|property)=["']twitter:image["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:image" content="${safeImg}" />`);
+  html = html.replace(/<meta\s+(?:name|property)=["']twitter:image:alt["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:image:alt" content="${safeAlt}" />`);
+
+  // Inject route-specific JSON-LD before </head>
+  if (structuredData) {
+    const jsonLdScript = `\n    <script type="application/ld+json">\n${JSON.stringify(structuredData, null, 2)}\n    </script>\n  </head>`;
+    html = html.replace(/<\/head>/i, jsonLdScript);
+  }
+
+  return html;
+}
+
 function generateProjectHtml(baseHtml, project) {
   const canonicalUrl = `${baseUrl}/case-study/${project.id}`;
   const pageTitle = `${project.title} — Case Study | Igor Yukhnin`;
@@ -75,12 +138,12 @@ function generateProjectHtml(baseHtml, project) {
           "@type": "Person",
           "name": "Igor Yukhnin",
           "jobTitle": "Senior Product Designer",
-          "url": "https://linkedin.com/in/igor-yukhnin"
+          "url": `${baseUrl}/`
         },
         "publisher": {
           "@type": "Person",
           "name": "Igor Yukhnin",
-          "url": "https://linkedin.com/in/igor-yukhnin"
+          "url": `${baseUrl}/`
         },
         "datePublished": project.year ? `${project.year.split('-')[0]}-01-01` : "2024-01-01",
         "dateModified": "2026-10-12",
@@ -99,7 +162,7 @@ function generateProjectHtml(baseHtml, project) {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": baseUrl
+            "item": `${baseUrl}/`
           },
           {
             "@type": "ListItem",
@@ -118,38 +181,48 @@ function generateProjectHtml(baseHtml, project) {
     ]
   };
 
-  let html = baseHtml;
+  return applySeoTags(baseHtml, {
+    canonicalUrl,
+    pageTitle,
+    metaDescription,
+    imageUrl,
+    imageAlt: `${project.title} — UX/UI Case Study Preview`,
+    ogType: 'article',
+    keywords,
+    structuredData
+  });
+}
 
-  // Replace Title
-  html = html.replace(/<title>.*?<\/title>/i, `<title>${pageTitle}</title>`);
+function discoverJournalArticles() {
+  const articles = [];
+  try {
+    const journalPath = path.join(__dirname, '../src/data/journal.ts');
+    if (fs.existsSync(journalPath)) {
+      const content = fs.readFileSync(journalPath, 'utf8');
+      const enSection = content.split('export const UKRAINIAN_POST_TRANSLATIONS')[0] || content;
+      const entryRegex = /id:\s*['"]([^'"]+)['"][\s\S]*?slug:\s*['"]([^'"]+)['"][\s\S]*?title:\s*'([^']+)'[\s\S]*?excerpt:\s*'([^']+)'[\s\S]*?image:\s*'([^']+)'/g;
+      let match;
+      while ((match = entryRegex.exec(enSection)) !== null) {
+        articles.push({
+          id: match[1],
+          slug: match[2],
+          title: match[3],
+          excerpt: match[4],
+          image: match[5]
+        });
+      }
+    }
+  } catch (err) {
+    console.warn('[seo-gen] Could not parse src/data/journal.ts:', err.message);
+  }
+  return articles;
+}
 
-  // Replace meta name="title"
-  html = html.replace(/<meta\s+name=["']title["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="title" content="${pageTitle}" />`);
-
-  // Replace meta name="description"
-  html = html.replace(/<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="description" content="${metaDescription}" />`);
-
-  // Replace meta name="keywords"
-  html = html.replace(/<meta\s+name=["']keywords["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="keywords" content="${keywords}" />`);
-
-  // Replace Open Graph Tags
-  html = html.replace(/<meta\s+property=["']og:type["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:type" content="article" />`);
-  html = html.replace(/<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:title" content="${pageTitle}" />`);
-  html = html.replace(/<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:description" content="${metaDescription}" />`);
-  html = html.replace(/<meta\s+property=["']og:image["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:image" content="${imageUrl}" />\n    <meta property="og:url" content="${canonicalUrl}" />\n    <link rel="canonical" href="${canonicalUrl}" />`);
-  html = html.replace(/<meta\s+property=["']og:image:alt["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:image:alt" content="${project.title} — UX/UI Case Study Preview" />`);
-
-  // Replace Twitter Tags
-  html = html.replace(/<meta\s+property=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="twitter:title" content="${pageTitle}" />`);
-  html = html.replace(/<meta\s+property=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="twitter:description" content="${metaDescription}" />`);
-  html = html.replace(/<meta\s+property=["']twitter:image["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="twitter:image" content="${imageUrl}" />`);
-  html = html.replace(/<meta\s+property=["']twitter:image:alt["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="twitter:image:alt" content="${project.title} — UX/UI Case Study Preview" />`);
-
-  // Inject Project Specific JSON-LD before </head>
-  const jsonLdScript = `\n    <script type="application/ld+json">\n${JSON.stringify(structuredData, null, 2)}\n    </script>\n  </head>`;
-  html = html.replace(/<\/head>/i, jsonLdScript);
-
-  return html;
+function writeStaticRoute(targetDir, relRoute, html) {
+  const cleanRel = relRoute.replace(/^\/+/, '');
+  const dir = path.join(targetDir, cleanRel);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
 }
 
 function processDirectory(targetDir) {
@@ -160,21 +233,81 @@ function processDirectory(targetDir) {
   }
 
   const baseHtml = fs.readFileSync(indexPath, 'utf8');
+  const defaultOgImage = `${baseUrl}/og-image-hero.png?v=21`;
 
+  // 1. Case Study pages (/case-study/:id and /work/:id)
   projects.forEach((project) => {
     const projectHtml = generateProjectHtml(baseHtml, project);
+    writeStaticRoute(targetDir, `case-study/${project.id}`, projectHtml);
+    writeStaticRoute(targetDir, `work/${project.id}`, projectHtml);
+    console.log(`[seo-gen] Generated static SEO HTML for ${project.id}`);
+  });
 
-    // Save to case-study/:id/index.html
-    const caseStudyDir = path.join(targetDir, 'case-study', project.id);
-    fs.mkdirSync(caseStudyDir, { recursive: true });
-    fs.writeFileSync(path.join(caseStudyDir, 'index.html'), projectHtml, 'utf8');
+  // 2. About page (/about)
+  const aboutHtml = applySeoTags(baseHtml, {
+    canonicalUrl: `${baseUrl}/about`,
+    pageTitle: 'About Igor Yukhnin — Senior Product Designer',
+    metaDescription: 'Berlin-based Senior Product Designer with 12+ years of experience across B2B SaaS, fintech, healthcare, and enterprise software. Exadel, Quest Software, Syntellis, and independent products.',
+    imageUrl: defaultOgImage,
+    imageAlt: 'About Igor Yukhnin — Senior Product Designer',
+    ogType: 'profile'
+  });
+  writeStaticRoute(targetDir, 'about', aboutHtml);
 
-    // Also save to work/:id/index.html
-    const workDir = path.join(targetDir, 'work', project.id);
-    fs.mkdirSync(workDir, { recursive: true });
-    fs.writeFileSync(path.join(workDir, 'index.html'), projectHtml, 'utf8');
+  // 3. Book a Call page (/book)
+  const bookHtml = applySeoTags(baseHtml, {
+    canonicalUrl: `${baseUrl}/book`,
+    pageTitle: 'Book an Intro Call — Igor Yukhnin | Senior Product Designer',
+    metaDescription: 'Schedule a 30-minute intro call with Igor Yukhnin to discuss product design, B2B SaaS workflows, design systems, or advisory.',
+    imageUrl: defaultOgImage,
+    imageAlt: 'Book an Intro Call — Igor Yukhnin',
+    ogType: 'website'
+  });
+  writeStaticRoute(targetDir, 'book', bookHtml);
 
-    console.log(`[seo-gen] Generated static OG & Schema.org HTML for ${project.id} at ${caseStudyDir}`);
+  // 4. Journal index (/journal)
+  const journalHtml = applySeoTags(baseHtml, {
+    canonicalUrl: `${baseUrl}/journal`,
+    pageTitle: 'Journal — Product Design, AI & Systems | Igor Yukhnin',
+    metaDescription: 'Essays and field notes by Igor Yukhnin on product design, AI-assisted workflows, Figma systems, and designing connected hardware experiences.',
+    imageUrl: defaultOgImage,
+    imageAlt: 'Igor Yukhnin Journal',
+    ogType: 'website'
+  });
+  writeStaticRoute(targetDir, 'journal', journalHtml);
+
+  // 5. Journal article pages (/journal/:slug)
+  const articles = discoverJournalArticles();
+  articles.forEach((article) => {
+    const canonicalUrl = `${baseUrl}/journal/${article.slug}`;
+    const articleHtml = applySeoTags(baseHtml, {
+      canonicalUrl,
+      pageTitle: `${article.title} — Igor Yukhnin Journal`,
+      metaDescription: article.excerpt,
+      imageUrl: `${baseUrl}${encodeURI(article.image)}`,
+      imageAlt: article.title,
+      ogType: 'article',
+      structuredData: {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": article.title,
+        "description": article.excerpt,
+        "image": `${baseUrl}${encodeURI(article.image)}`,
+        "mainEntityOfPage": canonicalUrl,
+        "author": {
+          "@type": "Person",
+          "name": "Igor Yukhnin",
+          "url": `${baseUrl}/`
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Igor Yukhnin",
+          "url": `${baseUrl}/`
+        }
+      }
+    });
+    writeStaticRoute(targetDir, `journal/${article.slug}`, articleHtml);
+    console.log(`[seo-gen] Generated static SEO HTML for journal/${article.slug}`);
   });
 }
 

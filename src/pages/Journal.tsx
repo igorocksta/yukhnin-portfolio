@@ -14,6 +14,7 @@ import { JournalPost, getLocalizedJournalPosts } from '../data/journal';
 import { usePageTransition } from '../context/PageTransitionContext';
 import { useJournalLang } from '../context/JournalLanguageContext';
 import JournalLanguageSwitcher from '../components/JournalLanguageSwitcher';
+import PageSEO from '../components/PageSEO';
 
 export default function Journal() {
   const navigate = useNavigate();
@@ -44,7 +45,12 @@ export default function Journal() {
     : regularPosts.filter((p) => p.category === activeFilter);
 
   return (
-    <div className="min-h-screen text-white pt-24 sm:pt-24 md:pt-[128px] pb-0 relative overflow-hidden">
+    <div className="min-h-screen text-white pt-24 sm:pt-24 md:pt-[120px] pb-0 relative overflow-hidden">
+      <PageSEO
+        title="Journal — Product Design, AI & Systems | Igor Yukhnin"
+        description="Essays and field notes by Igor Yukhnin on product design, AI-assisted workflows, Figma systems, and designing connected hardware experiences."
+        canonicalPath="/journal"
+      />
       <div className="container-custom relative z-10">
         
         {/* Top Navigation Row: Back to Home + Language Switcher (eng / ukr) placed on opposite ends */}
@@ -52,7 +58,7 @@ export default function Journal() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="mb-14 sm:mb-10 md:mb-[96px] flex items-center justify-between gap-4"
+          className="mb-14 sm:mb-10 md:mb-[104px] flex items-center justify-between gap-4"
         >
           <Link 
             to="/" 

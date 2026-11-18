@@ -8,13 +8,6 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import About from './pages/About';
-import Journal from './pages/Journal';
-import JournalArticle from './pages/JournalArticle';
-import CaseStudy from './pages/CaseStudy';
-import UIKit from './pages/UIKit';
-import Typography from './pages/Typography';
-import SplashPreview from './pages/SplashPreview';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import ScrollPersistence from './components/ScrollPersistence';
@@ -31,7 +24,14 @@ import CookieBanner from './components/CookieBanner';
 import SplashScreen from './components/SplashScreen';
 import PerformanceMonitoring from './components/PerformanceMonitoring';
 
-// Lazy-load the 404 page route
+// Lazy-load secondary routes to minimize initial JS bundle size
+const About = lazy(() => import('./pages/About'));
+const Journal = lazy(() => import('./pages/Journal'));
+const JournalArticle = lazy(() => import('./pages/JournalArticle'));
+const CaseStudy = lazy(() => import('./pages/CaseStudy'));
+const UIKit = lazy(() => import('./pages/UIKit'));
+const Typography = lazy(() => import('./pages/Typography'));
+const SplashPreview = lazy(() => import('./pages/SplashPreview'));
 const Interactive3D = lazy(() => import('./pages/Interactive3D'));
 
 function AppContent() {
@@ -58,41 +58,29 @@ function AppContent() {
         <div className="relative z-10">
           {!isSplashPage && <Navbar />}
           <main>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/book" element={<Home />} />
-              <Route path="/schedule" element={<Home />} />
-              <Route path="/call" element={<Home />} />
-              <Route path="/book-call" element={<Home />} />
-              <Route path="/intro-call" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/journal" element={<Journal />} />
-              <Route path="/journal/:slug" element={<JournalArticle />} />
-              <Route path="/case-study/:id" element={<CaseStudy />} />
-              <Route path="/work/:id" element={<CaseStudy />} />
-              <Route path="/ui-kit" element={<UIKit />} />
-              <Route path="/typography" element={<Typography />} />
-              <Route path="/design-system/typography" element={<Typography />} />
-              <Route path="/splash" element={<SplashPreview />} />
-              <Route path="/animation" element={<SplashPreview />} />
-              <Route path="/blueprint" element={<SplashPreview />} />
-              <Route
-                path="/404"
-                element={
-                  <Suspense fallback={null}>
-                    <Interactive3D />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="*"
-                element={
-                  <Suspense fallback={null}>
-                    <Interactive3D />
-                  </Suspense>
-                }
-              />
-            </Routes>
+            <Suspense fallback={<div className="min-h-screen bg-[#080808]" />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/book" element={<Home />} />
+                <Route path="/schedule" element={<Home />} />
+                <Route path="/call" element={<Home />} />
+                <Route path="/book-call" element={<Home />} />
+                <Route path="/intro-call" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/journal" element={<Journal />} />
+                <Route path="/journal/:slug" element={<JournalArticle />} />
+                <Route path="/case-study/:id" element={<CaseStudy />} />
+                <Route path="/work/:id" element={<CaseStudy />} />
+                <Route path="/ui-kit" element={<UIKit />} />
+                <Route path="/typography" element={<Typography />} />
+                <Route path="/design-system/typography" element={<Typography />} />
+                <Route path="/splash" element={<SplashPreview />} />
+                <Route path="/animation" element={<SplashPreview />} />
+                <Route path="/blueprint" element={<SplashPreview />} />
+                <Route path="/404" element={<Interactive3D />} />
+                <Route path="*" element={<Interactive3D />} />
+              </Routes>
+            </Suspense>
           </main>
           {!isSplashPage && <Footer />}
         </div>

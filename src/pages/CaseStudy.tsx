@@ -1049,7 +1049,7 @@ export default function CaseStudy() {
       <CaseStudyNavRail />
 
       {/* Hero Section with Background Image */}
-      <section id="case-hero" className="min-h-[100svh] relative flex flex-col pb-0 pt-24 sm:pt-24 md:pt-[128px] px-0">
+      <section id="case-hero" className="min-h-[100svh] relative flex flex-col pb-0 pt-24 sm:pt-24 md:pt-[120px] px-0">
         {/* Background Image Container */}
         <div className="absolute inset-0 z-0">
           <img 

@@ -6,99 +6,78 @@
   <!-- Home — Senior Product Designer Portfolio -->
   <url>
     <loc>https://yukhnindesign.work</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <!-- Book an Intro Call -->
+  <url>
+    <loc>https://yukhnindesign.work/book</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <!-- About Igor Yukhnin -->
   <url>
     <loc>https://yukhnindesign.work/about</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
-  <!-- Book a Call -->
-  <url>
-    <loc>https://yukhnindesign.work/book</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- /journal -->
+  <!-- Journal — Product Design & AI -->
   <url>
     <loc>https://yukhnindesign.work/journal</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
   </url>
-  <!-- Journal Article 1: AI & Figma -->
+  <!-- Journal: I wanted to build a website entirely with AI. Then I opened Figma. -->
   <url>
     <loc>https://yukhnindesign.work/journal/i-wanted-to-build-a-website-entirely-with-ai-then-i-opened-figma</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <!-- Journal Article 2: TAG Sports Bluetooth -->
+  <!-- Journal: From Zero to Hardware Sync: Designing the Bluetooth Experience for TAG Sports -->
   <url>
-    <loc>https://yukhnindesign.work/journal/from-zero-to-hardware-sync-designing-the-bluetooth-experience-for-tag-sports</loc>
-    <lastmod>2026-11-10</lastmod>
+    <loc>https://yukhnindesign.work/journal/from-zero-to-hardware-sync-designing-bluetooth-experience-tag-sports</loc>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Case Study: Erwin Data Modeler -->
   <url>
     <loc>https://yukhnindesign.work/case-study/erwin</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <!-- Case Study: TAG Radar Mobile App -->
   <url>
     <loc>https://yukhnindesign.work/case-study/nexus</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <!-- Case Study: Velo Sustainable Luxury -->
-  <url>
-    <loc>https://yukhnindesign.work/case-study/velo</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <!-- Case Study: Erwin Data Modeler -->
   <url>
     <loc>https://yukhnindesign.work/work/erwin</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Case Study: TAG Radar Mobile App -->
   <url>
     <loc>https://yukhnindesign.work/work/nexus</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- Case Study: Velo Sustainable Luxury -->
-  <url>
-    <loc>https://yukhnindesign.work/work/velo</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Design System Typography -->
   <url>
     <loc>https://yukhnindesign.work/typography</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- Design System Typography -->
-  <url>
-    <loc>https://yukhnindesign.work/design-system/typography</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>

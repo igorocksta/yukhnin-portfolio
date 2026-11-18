@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Type, 
   Copy, 
@@ -387,6 +387,17 @@ export default function Typography() {
   const [testWeight, setTestWeight] = useState('font-extrabold');
   const [testTracking, setTestTracking] = useState('-1px');
   const [testItalic, setTestItalic] = useState(false);
+
+  useEffect(() => {
+    const linkId = 'typography-specimen-fonts';
+    if (!document.getElementById(linkId)) {
+      const link = document.createElement('link');
+      link.id = linkId;
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Space+Grotesk:wght@400..700&display=swap';
+      document.head.appendChild(link);
+    }
+  }, []);
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
