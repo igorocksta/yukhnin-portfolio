@@ -11,6 +11,7 @@ import Home from './pages/Home';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import ScrollPersistence from './components/ScrollPersistence';
+import RouteErrorBoundary from './components/RouteErrorBoundary';
 import { CvModalProvider } from './context/CvModalContext';
 import { ScheduleModalProvider } from './context/ScheduleModalContext';
 import { PageTransitionProvider } from './context/PageTransitionContext';
@@ -24,15 +25,59 @@ import CookieBanner from './components/CookieBanner';
 import SplashScreen from './components/SplashScreen';
 import PerformanceMonitoring from './components/PerformanceMonitoring';
 
+const CHUNK_RELOAD_KEY = 'chunk_reload_attempted';
+
+function isChunkLoadError(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message : String(error ?? '');
+  return (
+    msg.includes('Failed to fetch dynamically imported module') ||
+    msg.includes('Importing a module script failed') ||
+    msg.includes('error loading dynamically imported module') ||
+    msg.includes('Loading chunk') ||
+    msg.includes('ChunkLoadError')
+  );
+}
+
+// Automatically recovers once if a stale tab requests an old chunk hash after a new deploy
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    try {
+      const mod = await factory();
+      try {
+        sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+      } catch {
+        // Ignore storage access errors
+      }
+      return mod;
+    } catch (error) {
+      if (typeof window !== 'undefined' && isChunkLoadError(error)) {
+        try {
+          const lastReloadPath = sessionStorage.getItem(CHUNK_RELOAD_KEY);
+          if (lastReloadPath !== window.location.pathname) {
+            sessionStorage.setItem(CHUNK_RELOAD_KEY, window.location.pathname);
+            window.location.reload();
+            return new Promise<{ default: T }>(() => {});
+          }
+        } catch {
+          // If sessionStorage is blocked, avoid reload loops and let RouteErrorBoundary handle it
+        }
+      }
+      throw error;
+    }
+  });
+}
+
 // Lazy-load secondary routes to minimize initial JS bundle size
-const About = lazy(() => import('./pages/About'));
-const Journal = lazy(() => import('./pages/Journal'));
-const JournalArticle = lazy(() => import('./pages/JournalArticle'));
-const CaseStudy = lazy(() => import('./pages/CaseStudy'));
-const UIKit = lazy(() => import('./pages/UIKit'));
-const Typography = lazy(() => import('./pages/Typography'));
-const SplashPreview = lazy(() => import('./pages/SplashPreview'));
-const Interactive3D = lazy(() => import('./pages/Interactive3D'));
+const About = lazyWithRetry(() => import('./pages/About'));
+const Journal = lazyWithRetry(() => import('./pages/Journal'));
+const JournalArticle = lazyWithRetry(() => import('./pages/JournalArticle'));
+const CaseStudy = lazyWithRetry(() => import('./pages/CaseStudy'));
+const UIKit = lazyWithRetry(() => import('./pages/UIKit'));
+const Typography = lazyWithRetry(() => import('./pages/Typography'));
+const SplashPreview = lazyWithRetry(() => import('./pages/SplashPreview'));
+const Interactive3D = lazyWithRetry(() => import('./pages/Interactive3D'));
 
 function AppContent() {
   const location = useLocation();
@@ -58,29 +103,31 @@ function AppContent() {
         <div className="relative z-10">
           {!isSplashPage && <Navbar />}
           <main>
-            <Suspense fallback={<div className="min-h-screen bg-[#080808]" />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/book" element={<Home />} />
-                <Route path="/schedule" element={<Home />} />
-                <Route path="/call" element={<Home />} />
-                <Route path="/book-call" element={<Home />} />
-                <Route path="/intro-call" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/journal" element={<Journal />} />
-                <Route path="/journal/:slug" element={<JournalArticle />} />
-                <Route path="/case-study/:id" element={<CaseStudy />} />
-                <Route path="/work/:id" element={<CaseStudy />} />
-                <Route path="/ui-kit" element={<UIKit />} />
-                <Route path="/typography" element={<Typography />} />
-                <Route path="/design-system/typography" element={<Typography />} />
-                <Route path="/splash" element={<SplashPreview />} />
-                <Route path="/animation" element={<SplashPreview />} />
-                <Route path="/blueprint" element={<SplashPreview />} />
-                <Route path="/404" element={<Interactive3D />} />
-                <Route path="*" element={<Interactive3D />} />
-              </Routes>
-            </Suspense>
+            <RouteErrorBoundary resetKey={location.pathname}>
+              <Suspense fallback={<div className="min-h-screen bg-[#080808]" />}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/book" element={<Home />} />
+                  <Route path="/schedule" element={<Home />} />
+                  <Route path="/call" element={<Home />} />
+                  <Route path="/book-call" element={<Home />} />
+                  <Route path="/intro-call" element={<Home />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/journal" element={<Journal />} />
+                  <Route path="/journal/:slug" element={<JournalArticle />} />
+                  <Route path="/case-study/:id" element={<CaseStudy />} />
+                  <Route path="/work/:id" element={<CaseStudy />} />
+                  <Route path="/ui-kit" element={<UIKit />} />
+                  <Route path="/typography" element={<Typography />} />
+                  <Route path="/design-system/typography" element={<Typography />} />
+                  <Route path="/splash" element={<SplashPreview />} />
+                  <Route path="/animation" element={<SplashPreview />} />
+                  <Route path="/blueprint" element={<SplashPreview />} />
+                  <Route path="/404" element={<Interactive3D />} />
+                  <Route path="*" element={<Interactive3D />} />
+                </Routes>
+              </Suspense>
+            </RouteErrorBoundary>
           </main>
           {!isSplashPage && <Footer />}
         </div>

@@ -10,11 +10,31 @@
       ],
       "destination": "https://yukhnindesign.work/:path*",
       "permanent": true
+    },
+    {
+      "source": "/case-study/nexus",
+      "destination": "/case-study/tag",
+      "permanent": true
+    },
+    {
+      "source": "/work/nexus",
+      "destination": "/work/tag",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/TAG",
+      "destination": "/case-study/tag",
+      "permanent": true
+    },
+    {
+      "source": "/work/TAG",
+      "destination": "/work/tag",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/).*)",
       "destination": "/index.html"
     }
   ]

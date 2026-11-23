@@ -17,7 +17,7 @@ const projects = [
     tags: ['Enterprise SaaS', 'Data Management', 'Design Systems']
   },
   {
-    id: 'nexus',
+    id: 'tag',
     title: 'TAG Radar Mobile App',
     role: 'Senior UX Designer',
     client: 'Ainstein',

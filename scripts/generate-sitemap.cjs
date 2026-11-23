@@ -98,7 +98,7 @@ function discoverProjects() {
   if (projects.length === 0) {
     projects.push(
       { id: 'erwin', title: 'Erwin Data Modeler' },
-      { id: 'nexus', title: 'TAG Radar Mobile App' }
+      { id: 'tag', title: 'TAG Radar Mobile App' }
     );
   }
 

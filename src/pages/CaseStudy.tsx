@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import { ALL_PROJECTS, PROJECTS, TESTIMONIALS, Project } from '../data';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkle, Plus, Palette, Layers, LayoutTemplate, ShieldCheck, Quote, Maximize2, Minimize2, X, Sparkles, Workflow, Gauge, Zap, Share2, Check, Play, Pause } from 'lucide-react';
@@ -550,9 +550,11 @@ function SlideCardImage({ src, alt, fallback }: { src: string; alt: string; fall
 
 export default function CaseStudy() {
   const { id } = useParams();
+  const location = useLocation();
+  const normalizedId = id?.toLowerCase() === 'nexus' ? 'tag' : id?.toLowerCase();
   const { navigateToHomeTop, navigateToHomeSection, navigateToCaseStudy } = usePageTransition();
-  const project = ALL_PROJECTS.find((p) => p.id === id);
-  const projectIndex = PROJECTS.findIndex((p) => p.id === id);
+  const project = ALL_PROJECTS.find((p) => p.id === normalizedId);
+  const projectIndex = PROJECTS.findIndex((p) => p.id === normalizedId);
   const totalProjects = PROJECTS.length;
   const projectNumber = (projectIndex + 1).toString().padStart(2, '0');
   const totalCount = totalProjects.toString().padStart(2, '0');
@@ -872,6 +874,11 @@ export default function CaseStudy() {
   }, [isLessonTransitionEnabled, isLessonDragging]);
 
 
+
+  if (id && (id.toLowerCase() === 'nexus' || (id.toLowerCase() === 'tag' && id !== 'tag'))) {
+    const basePrefix = location.pathname.startsWith('/work/') ? '/work' : '/case-study';
+    return <Navigate to={`${basePrefix}/tag`} replace />;
+  }
 
   if (!project) {
     return (
@@ -1455,11 +1462,11 @@ export default function CaseStudy() {
             id="key-outcomes-preview"
             onClick={() => {
               if (typeof window !== 'undefined' && window.innerWidth < 768) {
-                setLightboxImage(project.id === 'nexus' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.png" : "/Free_M_Mockups_iMac_24_Inch.png");
+                setLightboxImage(project.id === 'tag' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.png" : "/Free_M_Mockups_iMac_24_Inch.png");
               }
             }}
             className={`relative w-full ${
-              project.id === 'nexus'
+              project.id === 'tag'
                 ? 'aspect-[2500/1583] sm:aspect-[2500/1583] md:aspect-[2500/1583] lg:aspect-[2500/1583] xl:aspect-[2500/1583] sm:h-auto md:h-auto lg:h-auto xl:h-auto'
                 : 'aspect-[16/10] sm:aspect-none sm:h-[540px] md:h-[640px] lg:h-[760px] xl:h-[850px]'
             } rounded-2xl border border-white/[0.12] bg-[#0c0c0e] flex flex-col items-center justify-center overflow-hidden cursor-pointer md:cursor-default active:scale-[0.985] active:brightness-95 md:active:scale-100 md:active:brightness-100 transition-all duration-300 ease-out`}
@@ -1471,18 +1478,18 @@ export default function CaseStudy() {
 
             <div className="absolute inset-0 w-full h-full pointer-events-none">
               <img 
-                src={project.id === 'nexus' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.png" : "/Free_M_Mockups_iMac_24_Inch.png"} 
-                alt={project.id === 'nexus' ? "TAG Radar Mobile App Mockups" : "iMac 24 Inch Mockup"} 
+                src={project.id === 'tag' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.png" : "/Free_M_Mockups_iMac_24_Inch.png"} 
+                alt={project.id === 'tag' ? "TAG Radar Mobile App Mockups" : "iMac 24 Inch Mockup"} 
                 loading="lazy"
                 decoding="async"
-                className={`absolute inset-0 w-full h-full ${project.id === 'nexus' ? 'object-contain' : 'object-cover object-center sm:object-top sm:scale-[1.15] sm:translate-y-[35px]'} z-10`}
+                className={`absolute inset-0 w-full h-full ${project.id === 'tag' ? 'object-contain' : 'object-cover object-center sm:object-top sm:scale-[1.15] sm:translate-y-[35px]'} z-10`}
                 referrerPolicy="no-referrer"
               />
             </div>
 
-            {project.id === 'nexus' ? (
+            {project.id === 'tag' ? (
               <>
-                {/* TAG Radar Nexus: 5 Interactive Callout Points positioned directly on the iPhone devices */}
+                {/* TAG Radar App: 5 Interactive Callout Points positioned directly on the iPhone devices */}
                 
                 {/* 1. Left Phone - Lower Radar Epicenter */}
                 <div 
@@ -1867,7 +1874,7 @@ export default function CaseStudy() {
 
           {/* Mobile / Tablet Outcomes List (Clean text with icon, no card background) */}
           <div className="flex flex-col gap-9 mt-10 md:hidden">
-            {(project.id === 'nexus' ? [
+            {(project.id === 'tag' ? [
               {
                 title: "Product Launched from Zero",
                 desc: "The hardware existed, but the product didn’t. I designed the full app solo, and it went live on the App Store and Google Play across iOS, Android and Apple Watch."
@@ -2069,7 +2076,7 @@ export default function CaseStudy() {
           )}
 
           {/* Dark / Light Theme Section (Under The Challenge for TAG) */}
-          {project.id === 'nexus' && (
+          {project.id === 'tag' && (
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -2079,7 +2086,7 @@ export default function CaseStudy() {
             >
               {/* Dark / Light Theme Preview Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-3 lg:gap-3 xl:gap-6">
-                {project.id !== 'nexus' ? (
+                {project.id !== 'tag' ? (
                   <HoverBadgeCard
                     id="dark-theme-preview"
                     onClick={() => {
@@ -2109,19 +2116,19 @@ export default function CaseStudy() {
                 <HoverBadgeCard
                   id="light-theme-preview"
                   onClick={() => {
-                    if (project.id !== 'nexus') {
+                    if (project.id !== 'tag') {
                       setLightboxImage("/white teme.png");
                     } else {
                       setLightboxImage("/TAG/002.jpg");
                     }
                   }}
                   className={`relative w-full ${
-                    project.id === 'nexus' 
+                    project.id === 'tag' 
                       ? 'aspect-square bg-[#0c0c0e]' 
                       : 'aspect-[4/3] lg:aspect-[3/2] xl:aspect-none xl:h-[432px] bg-transparent'
                   } rounded-2xl border border-white/[0.12] flex flex-col items-center justify-center overflow-hidden cursor-pointer`}
                 >
-                  {project.id === 'nexus' ? (
+                  {project.id === 'tag' ? (
                     <img
                       src="/TAG/002.jpg"
                       alt="TAG iPhone Mockup"
@@ -2180,7 +2187,7 @@ export default function CaseStudy() {
           )}
 
           {/* Big Overview Placeholder under Solution (for TAG) */}
-          {project.id === 'nexus' && (
+          {project.id === 'tag' && (
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -2278,7 +2285,7 @@ export default function CaseStudy() {
           )}
 
           {/* Dark / Light Theme Section (For Erwin) */}
-          {project.id !== 'nexus' && (
+          {project.id !== 'tag' && (
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -2431,7 +2438,7 @@ export default function CaseStudy() {
             {/* Duplicated Placeholders with custom layout: 1 big + 2 below */}
             <div className="w-full mt-[120px] md:mt-24 lg:mt-[176px]">
               {/* One big placeholder (for Erwin) */}
-              {project.id !== 'nexus' && (
+              {project.id !== 'tag' && (
                 <HoverBadgeCard
                   id="contribution-overview-ph"
                   onClick={() => {
@@ -2455,7 +2462,7 @@ export default function CaseStudy() {
 
               {/* Two placeholders below: stacked on tablet, 2 cols on desktop */}
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 md:gap-4 lg:gap-4 xl:gap-6 items-start">
-                {project.id !== 'nexus' ? (
+                {project.id !== 'tag' ? (
                   <div
                     id="component-library-ph"
                     style={{
@@ -2489,7 +2496,7 @@ export default function CaseStudy() {
                     />
                   </HoverBadgeCard>
                 )}
-                {project.id !== 'nexus' ? (
+                {project.id !== 'tag' ? (
                   <HoverBadgeCard
                     id="construction-kit-ph"
                     onClick={() => {
@@ -2863,7 +2870,7 @@ export default function CaseStudy() {
             transition={{ duration: 0.8 }}
             className="w-full mt-[120px] md:mt-[160px]"
           >
-            {project.id === 'nexus' ? (
+            {project.id === 'tag' ? (
               <>
                 <div className="flex items-center gap-6 mb-6 w-full">
                   <EyebrowReveal 

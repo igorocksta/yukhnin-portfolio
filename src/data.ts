@@ -196,7 +196,7 @@ export const ALL_PROJECTS: Project[] = [
     ]
   },
   {
-    id: 'nexus',
+    id: 'tag',
     title: 'TAG Radar Mobile App',
     company: '',
     role: 'Senior UX Designer',
