@@ -14,7 +14,7 @@ interface PageSEOProps {
 const SITE_ORIGIN = 'https://yukhnindesign.work';
 const DEFAULT_TITLE = 'yukhnin_design | Senior Product Designer';
 const DEFAULT_DESCRIPTION =
-  'Senior Product Designer with 12+ years of experience across B2B SaaS, B2C, fintech, and enterprise. Specializing in complex workflows, data-heavy products, and design systems.';
+  'Berlin-based Senior Product Designer with 12+ years in B2B SaaS, fintech & enterprise UX. Complex workflows, data products, and design systems.';
 const DEFAULT_IMAGE = '/og-image-hero.png?v=21';
 
 export default function PageSEO({

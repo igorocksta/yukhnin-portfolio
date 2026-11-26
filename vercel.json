@@ -32,9 +32,101 @@
       "permanent": true
     }
   ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        },
+        {
+          "key": "Link",
+          "value": "<https://yukhnindesign.work/llms.txt>; rel=\"alternate\"; type=\"text/markdown\", <https://yukhnindesign.work/sitemap.xml>; rel=\"describedby\"; type=\"application/xml\""
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        },
+        {
+          "key": "Link",
+          "value": "<https://yukhnindesign.work/llms.txt>; rel=\"alternate\"; type=\"text/markdown\", <https://yukhnindesign.work/sitemap.xml>; rel=\"describedby\"; type=\"application/xml\""
+        }
+      ]
+    },
+    {
+      "source": "/(about|book|journal|journal/.*|case-study/.*|work/.*)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/md/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!assets/).*)",
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/md/index.md"
+    },
+    {
+      "source": "/:section(about|book|journal)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/md/:section.md"
+    },
+    {
+      "source": "/:section(case-study|work|journal)/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/md/:section/:slug.md"
+    },
+    {
+      "source": "/((?!assets/|md/|llms\\.txt).*)",
       "destination": "/index.html"
     }
   ]

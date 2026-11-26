@@ -1,0 +1,28 @@
+# yukhnin_design — Igor Yukhnin
+
+> Portfolio of Igor Yukhnin, a Berlin-based Senior Product Designer with 12+ years of experience across B2B SaaS, fintech, healthcare, enterprise software, and scalable design systems.
+
+Igor Yukhnin turns data-heavy enterprise and consumer workflows into clear, scalable interfaces that improve product adoption, reduce cognitive friction, and speed up engineering delivery.
+
+## Key Pages
+
+- [Home](https://yukhnindesign.work/): Portfolio overview, selected case studies, client testimonials, capabilities, and contact.
+- [About Igor Yukhnin](https://yukhnindesign.work/about): Career history across Exadel, Quest Software, Syntellis, Aktana, Bushnell/RCBS, and independent products.
+- [Journal](https://yukhnindesign.work/journal): Essays on product design, AI-assisted workflows, Figma craft, and connected hardware UX.
+- [Book an Intro Call](https://yukhnindesign.work/book): Schedule a 30-minute introduction call directly online.
+
+## Selected Case Studies
+
+- [Erwin Data Modeler (Quest Software)](https://yukhnindesign.work/case-study/erwin): Modernized a 30-year-old enterprise data modeling platform with a 220+ component design system, cutting design-to-development delivery time by 30–40%.
+- [TAG Radar Mobile App (Ainstein)](https://yukhnindesign.work/case-study/tag): Sole product designer from brand identity to shipped iOS, Android, and Apple Watch companion apps with 3-second Bluetooth hardware pairing.
+
+## Journal Articles
+
+- [I wanted to build a website entirely with AI. Then I opened Figma.](https://yukhnindesign.work/journal/i-wanted-to-build-a-website-entirely-with-ai-then-i-opened-figma): Field notes on combining AI tools and direct Figma craft to ship a production portfolio.
+- [From Zero to Hardware Sync: Designing the Bluetooth Experience for TAG Sports](https://yukhnindesign.work/journal/from-zero-to-hardware-sync-designing-bluetooth-experience-tag-sports): Designing high-contrast outdoor mobile UI, haptic cues, and seamless Bluetooth pairing for sports radar hardware.
+
+## Machine-Readable Resources
+
+- [XML Sitemap](https://yukhnindesign.work/sitemap.xml): Canonical index of public portfolio URLs.
+- [Robots Policy](https://yukhnindesign.work/robots.txt): Crawler access and content signal rules.
+- [Homepage Markdown](https://yukhnindesign.work/md/index.md): Direct Markdown representation of the portfolio homepage (also served via `Accept: text/markdown` content negotiation on public routes).
