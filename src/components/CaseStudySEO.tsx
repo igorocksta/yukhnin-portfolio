@@ -5,15 +5,16 @@ interface CaseStudySEOProps {
   project: Project;
 }
 
+const SITE_ORIGIN = 'https://yukhnindesign.work';
 const DEFAULT_TITLE = 'yukhnin_design | Senior Product Designer';
-const DEFAULT_DESCRIPTION = 'Senior Product Designer with 12+ years of experience across B2B SaaS, B2C, fintech, and enterprise. Specializing in complex workflows, data-heavy products, and design systems.';
-const DEFAULT_OG_IMAGE = '/og-image.png';
+const DEFAULT_DESCRIPTION = 'Berlin-based Senior Product Designer with 12+ years in B2B SaaS, fintech & enterprise UX. Complex workflows, data products, and design systems.';
+const DEFAULT_OG_IMAGE = '/og-image-hero.png?v=21';
 
 export default function CaseStudySEO({ project }: CaseStudySEOProps) {
   useEffect(() => {
     if (!project) return;
 
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const origin = SITE_ORIGIN;
     const canonicalUrl = `${origin}/case-study/${project.id}`;
     
     // Choose high-quality banner/hero image for Open Graph
@@ -123,12 +124,12 @@ export default function CaseStudySEO({ project }: CaseStudySEOProps) {
             "@type": "Person",
             "name": "Igor Yukhnin",
             "jobTitle": "Senior Product Designer",
-            "url": "https://linkedin.com/in/igor-yukhnin"
+            "url": `${origin}/`
           },
           "publisher": {
             "@type": "Person",
             "name": "Igor Yukhnin",
-            "url": "https://linkedin.com/in/igor-yukhnin"
+            "url": `${origin}/`
           },
           "datePublished": project.year ? `${project.year.split('-')[0]}-01-01` : "2024-01-01",
           "dateModified": "2026-10-12",

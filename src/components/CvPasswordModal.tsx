@@ -51,8 +51,11 @@ export default function CvPasswordModal() {
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard.writeText('igorocksta@gmail.com');
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText('igorocksta@gmail.com').catch(() => {});
+    }
     setCopied(true);
+    setIsEmailPopoverOpen(true);
     if (emailTimeoutRef.current) clearTimeout(emailTimeoutRef.current);
     emailTimeoutRef.current = setTimeout(() => {
       setCopied(false);
@@ -210,14 +213,7 @@ export default function CvPasswordModal() {
                   onClick={handleCopy}
                   className="w-full sm:w-auto min-w-[140px] h-12 px-6 rounded-full bg-white text-black text-[14px] font-medium hover:bg-[#ff6900] hover:text-white transition-all cursor-pointer select-none flex items-center justify-center shadow-md gap-2"
                 >
-                  {copied ? (
-                    <>
-                      <Check size={16} className="text-emerald-600 shrink-0" />
-                      <span>Copied to clipboard!</span>
-                    </>
-                  ) : (
-                    <span>Email</span>
-                  )}
+                  <span>Email</span>
                 </button>
               </div>
 

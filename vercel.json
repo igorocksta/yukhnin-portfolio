@@ -1,99 +1,79 @@
 {
-  "redirects": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
     {
-      "source": "/:path*",
+      "src": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.yukhnindesign.work"
         }
       ],
-      "destination": "https://yukhnindesign.work/:path*",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "https://yukhnindesign.work/$1"
+      }
     },
     {
-      "source": "/case-study/nexus",
-      "destination": "/case-study/tag",
-      "permanent": true
+      "src": "^/case-study/nexus/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/case-study/tag"
+      }
     },
     {
-      "source": "/work/nexus",
-      "destination": "/work/tag",
-      "permanent": true
+      "src": "^/work/nexus/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/work/tag"
+      }
     },
     {
-      "source": "/case-study/TAG",
-      "destination": "/case-study/tag",
-      "permanent": true
+      "src": "^/case-study/TAG/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/case-study/tag"
+      }
     },
     {
-      "source": "/work/TAG",
-      "destination": "/work/tag",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        },
-        {
-          "key": "Link",
-          "value": "<https://yukhnindesign.work/llms.txt>; rel=\"alternate\"; type=\"text/markdown\", <https://yukhnindesign.work/sitemap.xml>; rel=\"describedby\"; type=\"application/xml\""
-        }
-      ]
+      "src": "^/work/TAG/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/work/tag"
+      }
     },
     {
-      "source": "/index.html",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        },
-        {
-          "key": "Link",
-          "value": "<https://yukhnindesign.work/llms.txt>; rel=\"alternate\"; type=\"text/markdown\", <https://yukhnindesign.work/sitemap.xml>; rel=\"describedby\"; type=\"application/xml\""
-        }
-      ]
+      "src": "^/(index\\.html)?$",
+      "headers": {
+        "Vary": "Accept",
+        "Link": "<https://yukhnindesign.work/llms.txt>; rel=\"alternate\"; type=\"text/markdown\", <https://yukhnindesign.work/sitemap.xml>; rel=\"describedby\"; type=\"application/xml\""
+      },
+      "continue": true
     },
     {
-      "source": "/(about|book|journal|journal/.*|case-study/.*|work/.*)",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        }
-      ]
+      "src": "^/(about|book|journal(?:/.*)?|case-study/.*|work/.*)$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "continue": true
     },
     {
-      "source": "/llms.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
+      "src": "^/llms\\.txt$",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8"
+      },
+      "continue": true
     },
     {
-      "source": "/md/(.*)",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        },
-        {
-          "key": "Vary",
-          "value": "Accept"
-        }
-      ]
-    }
-  ],
-  "rewrites": [
+      "src": "^/md/.*\\.md$",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "continue": true
+    },
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "header",
@@ -101,10 +81,14 @@
           "value": "(.*)text/markdown(.*)"
         }
       ],
-      "destination": "/md/index.md"
+      "dest": "/md/index.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/:section(about|book|journal)",
+      "src": "^/(about|book|journal)/?$",
       "has": [
         {
           "type": "header",
@@ -112,10 +96,14 @@
           "value": "(.*)text/markdown(.*)"
         }
       ],
-      "destination": "/md/:section.md"
+      "dest": "/md/$1.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/:section(case-study|work|journal)/:slug",
+      "src": "^/(case-study|work|journal)/([^/]+)/?$",
       "has": [
         {
           "type": "header",
@@ -123,11 +111,18 @@
           "value": "(.*)text/markdown(.*)"
         }
       ],
-      "destination": "/md/:section/:slug.md"
+      "dest": "/md/$1/$2.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/((?!assets/|md/|llms\\.txt).*)",
-      "destination": "/index.html"
+      "handle": "filesystem"
+    },
+    {
+      "src": "/((?!assets/|md/|llms\\.txt).*)",
+      "dest": "/index.html"
     }
   ]
 }

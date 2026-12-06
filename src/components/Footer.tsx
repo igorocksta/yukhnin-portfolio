@@ -45,7 +45,9 @@ export default function Footer() {
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard.writeText('igorocksta@gmail.com');
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText('igorocksta@gmail.com').catch(() => {});
+    }
     setCopied(true);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {

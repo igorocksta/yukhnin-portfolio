@@ -370,12 +370,14 @@ export default function ScheduleModal() {
     ].join('\r\n');
 
     const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const objectUrl = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = window.URL.createObjectURL(blob);
+    link.href = objectUrl;
     link.setAttribute('download', `call-igor-yukhnin-${selectedDate?.toISOString().slice(0,10)}.ics`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000);
   };
 
   // Handle final submission & dispatch confirmation email

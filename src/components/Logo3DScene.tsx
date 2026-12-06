@@ -27,6 +27,7 @@ export default function Logo3DScene({
     const camera = new THREE.PerspectiveCamera(32, width / heightPx, 0.1, 100);
 
     const updateCameraAndSize = (newWidth: number, newHeight: number) => {
+      if (newWidth <= 0 || newHeight <= 0) return;
       const aspect = newWidth / newHeight;
       camera.aspect = aspect;
 
@@ -54,11 +55,16 @@ export default function Logo3DScene({
       renderer.setSize(newWidth, newHeight);
     };
 
-    const renderer = new THREE.WebGLRenderer({ 
-      alpha: true, 
-      antialias: true,
-      powerPreference: 'high-performance'
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ 
+        alpha: true, 
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch {
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.28;
@@ -143,7 +149,8 @@ export default function Logo3DScene({
 
     const envTexture = new THREE.CanvasTexture(envCanvas);
     envTexture.mapping = THREE.EquirectangularReflectionMapping;
-    const envMap = pmremGenerator.fromEquirectangular(envTexture).texture;
+    const envRenderTarget = pmremGenerator.fromEquirectangular(envTexture);
+    const envMap = envRenderTarget.texture;
     scene.environment = envMap;
 
     // 3. Lighting Setup (Softened & deeper tones)
@@ -359,6 +366,7 @@ export default function Logo3DScene({
       tokenGeometry.dispose();
       smokedGlassMaterial.dispose();
       envTexture.dispose();
+      envRenderTarget.dispose();
       pmremGenerator.dispose();
       renderer.dispose();
     };

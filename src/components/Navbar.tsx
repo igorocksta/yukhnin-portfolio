@@ -379,7 +379,8 @@ export default function Navbar() {
                 {/* Journal */}
                 <Link
                   to="/journal"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.preventDefault();
                     closeMobileMenu();
                     navigateToJournal();
                   }}
