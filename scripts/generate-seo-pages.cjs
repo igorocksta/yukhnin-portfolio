@@ -658,7 +658,11 @@ function generateProjectHtml(baseHtml, project) {
   const canonicalUrl = `${baseUrl}/case-study/${project.id}`;
   const pageTitle = `${project.title} — Case Study | Igor Yukhnin`;
   const metaDescription = `Case Study: ${project.description}`;
-  const imageUrl = `${baseUrl}${encodeURI(project.bannerImage || project.image)}`;
+  const dedicatedOgPath = `/og-case-study-${project.id}.png`;
+  const ogSourcePath = fs.existsSync(path.join(__dirname, '../public', dedicatedOgPath.replace(/^\//, '')))
+    ? dedicatedOgPath
+    : (project.bannerImage || project.image);
+  const imageUrl = `${baseUrl}${encodeURI(ogSourcePath)}`;
   const keywords = [
     project.title,
     ...project.tags,
@@ -883,12 +887,17 @@ function processDirectory(targetDir) {
   // 5. Journal article pages (/journal/:slug)
   JOURNAL_POSTS.forEach((article) => {
     const canonicalUrl = `${baseUrl}/journal/${article.slug}`;
+    const dedicatedJournalOg = `/og-journal-${article.id}.png`;
+    const journalOgPath = fs.existsSync(path.join(__dirname, '../public', dedicatedJournalOg.replace(/^\//, '')))
+      ? dedicatedJournalOg
+      : article.image;
+    const articleImageUrl = `${baseUrl}${encodeURI(journalOgPath)}`;
     const articleContent = buildJournalArticleContent(article);
     const articleHtml = applySeoTags(baseHtml, {
       canonicalUrl,
       pageTitle: `${article.title} — Igor Yukhnin Journal`,
       metaDescription: article.excerpt,
-      imageUrl: `${baseUrl}${encodeURI(article.image)}`,
+      imageUrl: articleImageUrl,
       imageAlt: article.title,
       ogType: 'article',
       structuredData: {
@@ -896,7 +905,7 @@ function processDirectory(targetDir) {
         "@type": "Article",
         "headline": article.title,
         "description": article.excerpt,
-        "image": `${baseUrl}${encodeURI(article.image)}`,
+        "image": articleImageUrl,
         "mainEntityOfPage": canonicalUrl,
         "author": {
           "@type": "Person",

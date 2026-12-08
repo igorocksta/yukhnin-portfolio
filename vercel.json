@@ -29,20 +29,6 @@
       }
     },
     {
-      "src": "^/case-study/TAG/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/case-study/tag"
-      }
-    },
-    {
-      "src": "^/work/TAG/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/work/tag"
-      }
-    },
-    {
       "src": "^/(index\\.html)?$",
       "headers": {
         "Vary": "Accept",

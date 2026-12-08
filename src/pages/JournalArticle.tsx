@@ -148,7 +148,7 @@ export default function JournalArticle() {
         description={post.excerpt || post.subtitle}
         canonicalPath={`/journal/${post.slug}`}
         ogType="article"
-        image={post.image}
+        image={rawPost ? `/og-journal-${rawPost.id}.png` : post.image}
         keywords={post.tags.join(', ')}
         jsonLdId="journal-article-jsonld"
         jsonLd={articleJsonLd}

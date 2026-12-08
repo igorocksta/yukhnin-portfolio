@@ -2,6 +2,41 @@ const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
 
+const SOCIAL_COVERS = [
+  { outName: 'og-case-study-erwin.png', srcRel: '../public/Erwin/Pics/laptop static.png' },
+  { outName: 'og-case-study-tag.png', srcRel: '../public/TAG splash1.png' },
+  { outName: 'og-case-study-velo.png', srcRel: '../public/Cat 1.png' },
+  { outName: 'og-journal-post-1.png', srcRel: '../public/article_o.png' },
+  { outName: 'og-journal-post-3.png', srcRel: '../public/TAG splash1-card.png' },
+];
+
+async function generateSocialCovers(targets) {
+  for (const cover of SOCIAL_COVERS) {
+    const srcPath = path.join(__dirname, cover.srcRel);
+    if (!fs.existsSync(srcPath)) {
+      console.warn(`[thumbnail-gen] Skipping missing cover source: ${srcPath}`);
+      continue;
+    }
+
+    const buffer = await sharp(srcPath)
+      .resize(1200, 630, { fit: 'cover', position: 'centre' })
+      .png({ compressionLevel: 9, palette: true })
+      .toBuffer();
+
+    const publicOut = path.join(__dirname, '../public', cover.outName);
+    fs.writeFileSync(publicOut, buffer);
+
+    for (const relDir of targets) {
+      const dir = path.join(__dirname, relDir);
+      if (fs.existsSync(dir)) {
+        fs.writeFileSync(path.join(dir, cover.outName), buffer);
+      }
+    }
+
+    console.log(`[thumbnail-gen] Generated 1200x630 Open Graph cover ${cover.outName} (${Math.round(buffer.length / 1024)} KB)`);
+  }
+}
+
 async function generateHeroThumbnail() {
   console.log('[thumbnail-gen] Processing authentic social thumbnail from thumbnail.png...');
 
@@ -45,7 +80,9 @@ async function generateHeroThumbnail() {
     }
   }
 
-  console.log('[thumbnail-gen] Complete! Authentic social share thumbnail replaced successfully.');
+  await generateSocialCovers(targets);
+
+  console.log('[thumbnail-gen] Complete! Authentic social share thumbnails generated successfully.');
 }
 
 generateHeroThumbnail().catch(err => {

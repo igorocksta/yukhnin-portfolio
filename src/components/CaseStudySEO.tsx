@@ -17,8 +17,11 @@ export default function CaseStudySEO({ project }: CaseStudySEOProps) {
     const origin = SITE_ORIGIN;
     const canonicalUrl = `${origin}/case-study/${project.id}`;
     
-    // Choose high-quality banner/hero image for Open Graph
-    const projectImageRel = project.bannerImage || project.image || DEFAULT_OG_IMAGE;
+    // Choose dedicated 1200x630 Open Graph cover for social link previews
+    const knownCaseStudies = new Set(['erwin', 'tag', 'velo']);
+    const projectImageRel = knownCaseStudies.has(project.id)
+      ? `/og-case-study-${project.id}.png`
+      : (project.bannerImage || project.image || DEFAULT_OG_IMAGE);
     const projectImageUrl = projectImageRel.startsWith('http') 
       ? projectImageRel 
       : `${origin}${encodeURI(projectImageRel)}`;
