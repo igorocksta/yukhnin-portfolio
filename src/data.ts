@@ -21,6 +21,7 @@ export interface Project {
   developer?: string;
   engagement?: string;
   website?: string;
+  websiteLabel?: string;
   aboutParagraphs?: string[];
   stats?: { value: string; label: string }[];
   challengeText?: string;
@@ -93,10 +94,11 @@ export const ALL_PROJECTS: Project[] = [
     subtitle: 'Senior designer, from legacy UI to a 220+ component design system — cutting delivery time by 30–40%',
     client: 'Quest Software',
     designer: 'Igor Yukhnin',
-    duration: '10 months',
+    duration: '7 months',
     scope: 'Desktop · Web · Cloud (future)',
     developer: 'EXADEL',
-    website: 'https://www.quest.com/erwin/',
+    website: 'https://www.quest.com/products/erwin-data-modeler',
+    websiteLabel: 'quest.com/erwin',
     aboutParagraphs: [
       'Erwin Data Modeler by Quest Software — 30+ year-old enterprise platform used by data architects at Fortune 500 companies to design, document, and govern complex data structures with thousands of entities, relationships, and metadata layers.',
       'The goal: Modernize the visual language and interaction patterns — without breaking 30 years of expert workflows — no full redesign, system-first, layer by layer.',

@@ -226,7 +226,7 @@ function buildHomepageContent() {
     <section>
       <h2>What is the Erwin Data Modeler case study?</h2>
       <p>${escapeHtml(h2Erwin)}</p>
-      <p>${escapeHtml(erwin.aboutParagraphs[0])} Over a 10-month engagement with Exadel and Quest Software, Igor defined design tokens, built 220+ reusable UI components across 6 surface types (canvases, dialogs, property panels, tables, toolbars, and admin screens), and embedded WCAG accessibility baselines into every component. <a href="/case-study/erwin">Read the Erwin Data Modeler case study</a>.</p>
+      <p>${escapeHtml(erwin.aboutParagraphs[0])} Over a 7-month engagement with Exadel and Quest Software, Igor defined design tokens, built 220+ reusable UI components across 6 surface types (canvases, dialogs, property panels, tables, toolbars, and admin screens), and embedded WCAG accessibility baselines into every component. <a href="/case-study/erwin">Read the Erwin Data Modeler case study</a>.</p>
     </section>
 
     <section>

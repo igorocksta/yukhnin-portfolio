@@ -1262,7 +1262,7 @@ export default function CaseStudy() {
             ...(project.website ? [
               {
                 label: 'Links',
-                value: project.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+                value: project.websiteLabel || project.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
                 href: project.website,
                 delay: 0.28
               }
