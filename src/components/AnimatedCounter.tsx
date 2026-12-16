@@ -90,17 +90,25 @@ export default function AnimatedCounter({ value, duration = 1000 }: AnimatedCoun
   }, [tokens, duration]);
 
   return (
-    <span ref={containerRef}>
+    <span ref={containerRef} className="tabular-nums">
       {tokens.map((token, i) => {
         if (token.type === 'number') {
           return (
-            <span
-              key={i}
-              ref={(el) => {
-                numSpanRefs.current[i] = el;
-              }}
-            >
-              0
+            <span key={i} className="inline-grid justify-items-start">
+              <span
+                className="invisible pointer-events-none select-none [grid-area:1/1]"
+                aria-hidden="true"
+              >
+                {String(token.target).padStart(token.length, '0')}
+              </span>
+              <span
+                className="[grid-area:1/1]"
+                ref={(el) => {
+                  numSpanRefs.current[i] = el;
+                }}
+              >
+                0
+              </span>
             </span>
           );
         }

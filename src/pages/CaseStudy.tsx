@@ -44,21 +44,36 @@ const EXTENDED_LESSONS = [
 function ScrollPlayVideo({ src, className, loop = false }: { src: string; className?: string; loop?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const inViewRef = useRef(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const observer = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          loadObserver.disconnect();
+        }
+      },
+      { threshold: 0.01 }
+    );
+
+    const playObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             if (!inViewRef.current) {
               inViewRef.current = true;
-              video.currentTime = 0;
-              const promise = video.play();
-              if (promise !== undefined) {
-                promise.catch(() => {});
+              if (video.getAttribute('src')) {
+                if (video.readyState >= 1) {
+                  video.currentTime = 0;
+                }
+                const promise = video.play();
+                if (promise !== undefined) {
+                  promise.catch(() => {});
+                }
               }
             }
           } else {
@@ -70,21 +85,34 @@ function ScrollPlayVideo({ src, className, loop = false }: { src: string; classN
       { threshold: 0.25 }
     );
 
-    observer.observe(video);
+    loadObserver.observe(video);
+    playObserver.observe(video);
 
     return () => {
-      observer.disconnect();
+      loadObserver.disconnect();
+      playObserver.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!shouldLoad || !video) return;
+    if (inViewRef.current) {
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise.catch(() => {});
+      }
+    }
+  }, [shouldLoad]);
 
   return (
     <video
       ref={videoRef}
-      src={src}
+      src={shouldLoad ? src : undefined}
       muted
       loop={loop}
       playsInline
-      preload="auto"
+      preload={shouldLoad ? 'metadata' : 'none'}
       className={className}
     />
   );
@@ -371,7 +399,7 @@ function TagVideoPlayer() {
         src="/TAG/videoplayback.mp4"
         poster="/TAG/videoplayback_poster.jpg"
         playsInline
-        preload="metadata"
+        preload="none"
         onClick={(e) => {
           e.stopPropagation();
           togglePlay();
@@ -926,8 +954,8 @@ export default function CaseStudy() {
       num: "Four",
       badge: "Less Time Lost to UI",
       tag: "Hierarchy",
-      text: "Information hierarchy improvements made complex canvas views with 500+ entities faster to navigate — reducing daily friction for expert users.",
-      mobileText: "Improved hierarchy made complex canvas views with 500+ entities faster to navigate — reducing friction for expert users."
+      text: "Clearer information hierarchy made complex canvas views easier to navigate. Employees reported spending less time completing daily tasks.",
+      mobileText: "Clearer information hierarchy made complex canvas views easier to navigate. Employees reported spending less time completing daily tasks."
     },
     {
       num: "Five",
@@ -1407,7 +1435,7 @@ export default function CaseStudy() {
                       style={{ transformOrigin: "left" }}
                       className="absolute top-0 left-0 right-0 h-[1px] bg-white/[0.12]"
                     />
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8 md:gap-10">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-x-8 sm:gap-y-10 md:gap-x-10 md:gap-y-12">
                       {project.stats.map((stat, statIndex) => (
                         <motion.div
                           key={statIndex}
@@ -1420,7 +1448,7 @@ export default function CaseStudy() {
                           <div className="text-[40px] sm:text-[56px] font-normal leading-[42px] sm:leading-[56px] tracking-tight text-[#f9f9f9] font-sans">
                             <AnimatedCounter value={stat.value} />
                           </div>
-                          <div className="text-[15px] md:text-[15px] leading-[22px] md:leading-[22px] text-white/30 font-light md:max-w-[240px] mt-2 sm:mt-3">
+                          <div className="text-[15px] md:text-[15px] leading-[22px] md:leading-[22px] text-white/30 font-light md:max-w-[240px] mt-2 sm:mt-3 whitespace-pre-line">
                             {stat.label}
                           </div>
                         </motion.div>
@@ -1462,13 +1490,13 @@ export default function CaseStudy() {
             id="key-outcomes-preview"
             onClick={() => {
               if (typeof window !== 'undefined' && window.innerWidth < 768) {
-                setLightboxImage(project.id === 'tag' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.png" : "/Free_M_Mockups_iMac_24_Inch.png");
+                setLightboxImage(project.id === 'tag' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.webp" : "/Free_M_Mockups_iMac_24_Inch.webp");
               }
             }}
             className={`relative w-full ${
               project.id === 'tag'
                 ? 'aspect-[2500/1583] sm:aspect-[2500/1583] md:aspect-[2500/1583] lg:aspect-[2500/1583] xl:aspect-[2500/1583] sm:h-auto md:h-auto lg:h-auto xl:h-auto'
-                : 'aspect-[16/10] sm:aspect-none sm:h-[540px] md:h-[640px] lg:h-[760px] xl:h-[850px]'
+                : 'aspect-[16/10] sm:aspect-auto sm:h-[540px] md:h-[640px] lg:h-[760px] xl:h-[850px]'
             } rounded-2xl border border-white/[0.12] bg-[#0c0c0e] flex flex-col items-center justify-center overflow-hidden cursor-pointer md:cursor-default active:scale-[0.985] active:brightness-95 md:active:scale-100 md:active:brightness-100 transition-all duration-300 ease-out`}
           >
             {/* Subtle Mobile Expand Indicator (Non-intrusive & Soft) */}
@@ -1478,7 +1506,7 @@ export default function CaseStudy() {
 
             <div className="absolute inset-0 w-full h-full pointer-events-none">
               <img 
-                src={project.id === 'tag' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.png" : "/Free_M_Mockups_iMac_24_Inch.png"} 
+                src={project.id === 'tag' ? "/TAG/scene-with-iphone-16-pro-mockups-v1-front-vew.webp" : "/Free_M_Mockups_iMac_24_Inch.webp"} 
                 alt={project.id === 'tag' ? "TAG Radar Mobile App Mockups" : "iMac 24 Inch Mockup"} 
                 loading="lazy"
                 decoding="async"
@@ -1523,7 +1551,7 @@ export default function CaseStudy() {
                         className="absolute right-full mr-3 sm:mr-4 top-1/2 -translate-y-1/2 w-[240px] sm:w-[280px] md:w-[320px] max-w-[calc(31vw)] bg-black/85 backdrop-blur-md border border-white/10 rounded-2xl p-4 md:p-5 text-white shadow-xl pointer-events-auto"
                       >
                         <p className="text-[13px] md:text-[14px] lg:text-[15px] leading-[19px] md:leading-[21px] lg:leading-[22px] text-white/90 font-light text-left text-pretty">
-                          <strong className="font-medium text-white">Product launched from zero</strong> — The hardware existed, but the product didn’t. I designed the full app solo, and it went live on the App Store and Google Play across iOS, Android and Apple Watch.
+                          <strong className="font-medium text-white">Product launched from zero</strong> — The hardware existed, but the product didn’t. I designed the full app solo, and it went live on the App Store and Google Play across iOS, Android and Apple Watch (4.6★ App Store, 4.4★ and 5K+ installs Google Play).
                         </p>
                       </motion.div>
                     )}
@@ -1533,7 +1561,7 @@ export default function CaseStudy() {
                 {/* 2. Right Phone - Middle App Experience */}
                 <div 
                   className="hidden md:flex absolute z-20 items-center justify-center w-10 h-10"
-                  style={{ left: 'calc(65% + 140px)', top: '48%', transform: 'translate(-50%, -50%)' }}
+                  style={{ left: '75.25%', top: '48%', transform: 'translate(-50%, -50%)' }}
                 >
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleCallout(2); }}
@@ -1572,7 +1600,7 @@ export default function CaseStudy() {
                 {/* 3. Right Phone - Lower Device Pairing & Action Buttons */}
                 <div 
                   className="hidden md:flex absolute z-20 items-center justify-center w-10 h-10"
-                  style={{ left: '61%', top: 'calc(72% + 120px)', transform: 'translate(-50%, -50%)' }}
+                  style={{ left: '61%', top: '85.8%', transform: 'translate(-50%, -50%)' }}
                 >
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleCallout(3); }}
@@ -1611,7 +1639,7 @@ export default function CaseStudy() {
                 {/* 4. Left Phone - Upper Velocity & Session Telemetry */}
                 <div 
                   className="hidden md:flex absolute z-20 items-center justify-center w-10 h-10"
-                  style={{ left: 'calc(36% - 100px)', top: '36%', transform: 'translate(-50%, -50%)' }}
+                  style={{ left: '28.7%', top: '36%', transform: 'translate(-50%, -50%)' }}
                 >
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleCallout(4); }}
@@ -1637,7 +1665,7 @@ export default function CaseStudy() {
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         exit={{ opacity: 0, x: 12, scale: 0.95 }}
                         transition={{ duration: 0.25, ease: 'easeOut' }}
-                        className="absolute right-full mr-3 sm:mr-4 top-1/2 -translate-y-1/2 w-[240px] sm:w-[260px] md:w-[280px] max-w-[calc(100vw-140px)] bg-black/85 backdrop-blur-md border border-white/10 rounded-2xl p-4 md:p-5 text-white shadow-xl pointer-events-auto"
+                        className="absolute right-full mr-3 sm:mr-4 top-1/2 -translate-y-1/2 w-[240px] sm:w-[260px] md:w-[280px] max-w-[calc(24vw)] lg:max-w-[280px] bg-black/85 backdrop-blur-md border border-white/10 rounded-2xl p-4 md:p-5 text-white shadow-xl pointer-events-auto"
                       >
                         <p className="text-[13px] md:text-[14px] lg:text-[15px] leading-[19px] md:leading-[21px] lg:leading-[22px] text-white/90 font-light text-left text-pretty">
                           <strong className="font-medium text-white">Complexity managed, not hidden</strong> — Hierarchy and progressive disclosure on the radar dashboard make real-time speed data readable at a glance, even outdoors and between reps.
@@ -1650,7 +1678,7 @@ export default function CaseStudy() {
                 {/* 5. Right Phone - Upper Hardware Radar Sensor Waves */}
                 <div 
                   className="hidden md:flex absolute z-20 items-center justify-center w-10 h-10"
-                  style={{ left: '66%', top: 'calc(22% - 40px)', transform: 'translate(-50%, -50%)' }}
+                  style={{ left: '66%', top: '17.4%', transform: 'translate(-50%, -50%)' }}
                 >
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleCallout(5); }}
@@ -1754,7 +1782,7 @@ export default function CaseStudy() {
                         className="mr-3 sm:mr-4 w-[260px] sm:w-[320px] md:w-[380px] lg:w-[420px] max-w-[calc(100vw-140px)] bg-black/80 backdrop-blur-md border border-white/10 rounded-2xl p-4 md:p-5 text-white shadow-xl"
                       >
                         <p className="text-[13px] md:text-[14px] lg:text-[15px] leading-[19px] md:leading-[21px] lg:leading-[22px] text-white/90 font-light text-left text-pretty">
-                          <strong className="font-medium text-white">Less Time Lost to UI</strong> — Information hierarchy improvements made complex canvas views with 500+ entities faster to navigate — reducing daily friction for expert users.
+                          <strong className="font-medium text-white">Less Time Lost to UI</strong> — Clearer information hierarchy made complex canvas views easier to navigate. Employees reported spending less time completing daily tasks.
                         </p>
                       </motion.div>
                     )}
@@ -1877,7 +1905,7 @@ export default function CaseStudy() {
             {(project.id === 'tag' ? [
               {
                 title: "Product Launched from Zero",
-                desc: "The hardware existed, but the product didn’t. I designed the full app solo, and it went live on the App Store and Google Play across iOS, Android and Apple Watch."
+                desc: "The hardware existed, but the product didn’t. I designed the full app solo, and it went live on the App Store and Google Play across iOS, Android and Apple Watch (4.6★ App Store, 4.4★ and 5K+ installs Google Play)."
               },
               {
                 title: "Faster Time-to-Value",
@@ -1902,7 +1930,7 @@ export default function CaseStudy() {
               },
               {
                 title: "Less Time Lost to UI",
-                desc: "Information hierarchy improvements made complex canvas views with 500+ entities faster to navigate — reducing daily friction for expert users."
+                desc: "Clearer information hierarchy made complex canvas views easier to navigate. Employees reported spending less time completing daily tasks."
               },
               {
                 title: "Improved Adoption",
@@ -2045,11 +2073,11 @@ export default function CaseStudy() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-3 lg:gap-3 xl:gap-6">
                 <HoverBadgeCard
                   id="before-preview"
-                  onClick={() => setLightboxImage("/before.png")}
-                  className="relative w-full aspect-[5000/3932] lg:aspect-[10/7] xl:aspect-none xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
+                  onClick={() => setLightboxImage("/before.webp")}
+                  className="relative w-full aspect-[5000/3932] lg:aspect-[10/7] xl:aspect-auto xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
                 >
                   <img 
-                    src="/before.png" 
+                    src="/before.webp" 
                     alt="Before preview" 
                     loading="lazy"
                     decoding="async"
@@ -2060,7 +2088,7 @@ export default function CaseStudy() {
                 <HoverBadgeCard
                   id="after-preview"
                   onClick={() => setLightboxImage("/after.png")}
-                  className="relative w-full aspect-[5000/3932] lg:aspect-[10/7] xl:aspect-none xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
+                  className="relative w-full aspect-[5000/3932] lg:aspect-[10/7] xl:aspect-auto xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
                 >
                   <img 
                     src="/after.png" 
@@ -2092,7 +2120,7 @@ export default function CaseStudy() {
                     onClick={() => {
                       setLightboxImage("/dark teme.png");
                     }}
-                    className="relative w-full aspect-[4/3] lg:aspect-[3/2] xl:aspect-none xl:h-[432px] bg-transparent rounded-2xl border border-white/[0.12] flex flex-col items-center justify-center overflow-hidden cursor-pointer"
+                    className="relative w-full aspect-[4/3] lg:aspect-[3/2] xl:aspect-auto xl:h-[432px] bg-transparent rounded-2xl border border-white/[0.12] flex flex-col items-center justify-center overflow-hidden cursor-pointer"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-8 h-8 text-white/20 group-hover/card:text-white/40 transition-all duration-500 mb-2">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -2125,7 +2153,7 @@ export default function CaseStudy() {
                   className={`relative w-full ${
                     project.id === 'tag' 
                       ? 'aspect-square bg-[#0c0c0e]' 
-                      : 'aspect-[4/3] lg:aspect-[3/2] xl:aspect-none xl:h-[432px] bg-transparent'
+                      : 'aspect-[4/3] lg:aspect-[3/2] xl:aspect-auto xl:h-[432px] bg-transparent'
                   } rounded-2xl border border-white/[0.12] flex flex-col items-center justify-center overflow-hidden cursor-pointer`}
                 >
                   {project.id === 'tag' ? (
@@ -2316,7 +2344,7 @@ export default function CaseStudy() {
                   onClick={() => {
                     setLightboxImage("/dark teme.png");
                   }}
-                  className="relative w-full aspect-[4/3] lg:aspect-[3/2] xl:aspect-none xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
+                  className="relative w-full aspect-[4/3] lg:aspect-[3/2] xl:aspect-auto xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-8 h-8 text-white/20 group-hover/card:text-white/40 transition-all duration-500 mb-2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -2337,7 +2365,7 @@ export default function CaseStudy() {
                   onClick={() => {
                     setLightboxImage("/white teme.png");
                   }}
-                  className="relative w-full aspect-[4/3] lg:aspect-[3/2] xl:aspect-none xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
+                  className="relative w-full aspect-[4/3] lg:aspect-[3/2] xl:aspect-auto xl:h-[432px] rounded-2xl border border-white/[0.12] bg-transparent flex flex-col items-center justify-center overflow-hidden"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-8 h-8 text-white/20 group-hover/card:text-white/40 transition-all duration-500 mb-2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -2442,7 +2470,7 @@ export default function CaseStudy() {
                 <HoverBadgeCard
                   id="contribution-overview-ph"
                   onClick={() => {
-                    setLightboxImage("/Erwin/Pics/laptop static -3.png");
+                    setLightboxImage("/Erwin/Pics/laptop static -3.webp");
                   }}
                   style={{
                     paddingBottom: 'calc((2413 / 4000) * 100% - 8px)'
@@ -2450,7 +2478,7 @@ export default function CaseStudy() {
                   className="relative w-full bg-[#0c0c0e] rounded-2xl border border-white/[0.12] overflow-hidden mb-4 md:mb-16"
                 >
                   <img
-                    src="/Erwin/Pics/laptop%20static%20-3.png"
+                    src="/Erwin/Pics/laptop%20static%20-3.webp"
                     alt="Erwin Contribution Overview Mockup"
                     loading="lazy"
                     decoding="async"
@@ -2479,7 +2507,7 @@ export default function CaseStudy() {
                   <HoverBadgeCard
                     id="component-library-ph"
                     onClick={() => {
-                      setLightboxImage("/TAG/Frame 28124083.png");
+                      setLightboxImage("/TAG/Frame 28124083.webp");
                     }}
                     style={{
                       aspectRatio: '1 / 1'
@@ -2487,7 +2515,7 @@ export default function CaseStudy() {
                     className="relative w-full aspect-square rounded-2xl border border-white/[0.12] bg-[#0c0c0e] flex flex-col items-center justify-center overflow-hidden cursor-pointer"
                   >
                     <img
-                      src="/TAG/Frame 28124083.png"
+                      src="/TAG/Frame 28124083.webp"
                       alt="TAG Component Library"
                       loading="lazy"
                       decoding="async"
@@ -2500,7 +2528,7 @@ export default function CaseStudy() {
                   <HoverBadgeCard
                     id="construction-kit-ph"
                     onClick={() => {
-                      setLightboxImage("/Erwin/Pics/laptop static.png");
+                      setLightboxImage("/Erwin/Pics/laptop static.webp");
                     }}
                     style={{
                       aspectRatio: '3333 / 2500'
@@ -2508,8 +2536,10 @@ export default function CaseStudy() {
                     className="relative w-full bg-[#0c0c0e] rounded-2xl border border-white/[0.12] flex flex-col items-center justify-center overflow-hidden cursor-pointer"
                   >
                     <img
-                      src="/Erwin/Pics/laptop%20static.png"
+                      src="/Erwin/Pics/laptop%20static.webp"
                       alt="Erwin Construction Kit Mockup"
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover z-10"
                       referrerPolicy="no-referrer"
                     />
@@ -2892,7 +2922,7 @@ export default function CaseStudy() {
             ) : (
               <div 
                 onClick={() => {
-                  setLightboxImage("/Erwin/Pics/iMac-Showcase-Screen-Scene-Free-psd-Mockup.png");
+                  setLightboxImage("/Erwin/Pics/iMac-Showcase-Screen-Scene-Free-psd-Mockup.webp");
                 }}
                 className="relative w-full rounded-2xl border border-white/[0.12] bg-[#0c0c0e] flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none transition-all duration-300 aspect-square md:aspect-[4490/2600]"
               >
@@ -2902,8 +2932,10 @@ export default function CaseStudy() {
                 </div>
 
                 <img
-                  src="/Erwin/Pics/iMac-Showcase-Screen-Scene-Free-psd-Mockup.png"
+                  src="/Erwin/Pics/iMac-Showcase-Screen-Scene-Free-psd-Mockup.webp"
                   alt="Erwin Data Modeler Showcase Mockup"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover z-10"
                   referrerPolicy="no-referrer"
                 />
@@ -3018,7 +3050,7 @@ export default function CaseStudy() {
                   </div>
 
                   {/* Active Lesson Description with animation */}
-                  <div className="min-h-0 sm:min-h-[140px] flex items-start mt-6 sm:mt-11 pr-4 md:pr-12">
+                  <div className="min-h-[200px] sm:min-h-[140px] md:min-h-[184px] flex items-start mt-6 sm:mt-11 pr-4 md:pr-12">
                     <AnimatePresence mode="wait">
                       <motion.p
                         key={activeLessonIdx}

@@ -19,7 +19,6 @@ import {
   Sparkles,
   Link2,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useScheduleModal } from '../context/ScheduleModalContext';
 import { CONTACT_INFO } from '../data';
 import { validateEmail, getDomainSuggestions } from '../utils/emailValidation';
@@ -156,15 +155,22 @@ export default function ScheduleModal() {
   // Confetti on step 4
   useEffect(() => {
     if (step === 4) {
+      let isCancelled = false;
       const brandColors = ['#ff6900', '#ff851a', '#155dfc', '#3b82f6', '#ffffff'];
-      confetti({
-        particleCount: 80,
-        spread: 85,
-        origin: { x: 0.5, y: 0.4 },
-        colors: brandColors,
-        disableForReducedMotion: true,
-        zIndex: 99999,
+      import('canvas-confetti').then(({ default: confetti }) => {
+        if (isCancelled) return;
+        confetti({
+          particleCount: 80,
+          spread: 85,
+          origin: { x: 0.5, y: 0.4 },
+          colors: brandColors,
+          disableForReducedMotion: true,
+          zIndex: 99999,
+        });
       });
+      return () => {
+        isCancelled = true;
+      };
     }
   }, [step]);
 

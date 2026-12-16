@@ -1,16 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { Quote, ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import Hero from '../components/Hero';
-import Marquee from '../components/Marquee';
 import StatsStrip from '../components/StatsStrip';
 import ProjectGrid from '../components/ProjectGrid';
-import Services from '../components/Services';
 import PartnerLogos from '../components/PartnerLogos';
-import Skills from '../components/Skills';
-import Contact from '../components/Contact';
-import ProjectShowcase from '../components/ProjectShowcase';
 import { TESTIMONIALS } from '../data';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+
+const Services = lazyWithRetry(() => import('../components/Services'));
+const Marquee = lazyWithRetry(() => import('../components/Marquee'));
+const Skills = lazyWithRetry(() => import('../components/Skills'));
+const ProjectShowcase = lazyWithRetry(() => import('../components/ProjectShowcase'));
+const Contact = lazyWithRetry(() => import('../components/Contact'));
 
 export default function Home() {
   const [activeTestimonialArrow, setActiveTestimonialArrow] = useState<'prev' | 'next' | null>(null);
@@ -25,6 +27,35 @@ export default function Home() {
     }, 20000);
     return () => clearInterval(timer);
   }, [testimonialIdx]);
+
+  // Warm below-the-fold section chunks right after initial render (or immediately if a hash is present)
+  useEffect(() => {
+    const prefetchBelowFold = () => {
+      void import('../components/Services');
+      void import('../components/Marquee');
+      void import('../components/Skills');
+      void import('../components/ProjectShowcase');
+      void import('../components/Contact');
+    };
+
+    if (typeof window !== 'undefined' && window.location.hash) {
+      prefetchBelowFold();
+      return;
+    }
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
+        prefetchBelowFold,
+        { timeout: 600 }
+      );
+      return () => {
+        (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(idleId);
+      };
+    }
+
+    const timeoutId = setTimeout(prefetchBelowFold, 150);
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   return (
     <>
@@ -118,7 +149,7 @@ export default function Home() {
               </div>
               
               {/* Right Column / Below on Tablets: Key Details */}
-              <div className="flex-1 w-full text-left relative xl:min-h-[248px] xl:flex xl:flex-col xl:justify-center">
+              <div className="flex-1 w-full text-left relative min-h-[420px] sm:min-h-[310px] md:min-h-[270px] lg:min-h-[250px] xl:min-h-[248px] flex flex-col justify-start xl:justify-center">
                 <div className="w-full">
                   <AnimatePresence mode="wait">
                     <motion.div 
@@ -207,14 +238,16 @@ export default function Home() {
         </div>
       </section>
 
-      <Services />
-      <Marquee />
-      <Skills />
+      <Suspense fallback={<div className="min-h-[480px]" aria-hidden="true" />}>
+        <Services />
+        <Marquee />
+        <Skills />
 
-      {/* Selected Work Showcase (2 Rows) */}
-      <ProjectShowcase />
+        {/* Selected Work Showcase (2 Rows) */}
+        <ProjectShowcase />
 
-      <Contact />
+        <Contact />
+      </Suspense>
     </>
   );
 }

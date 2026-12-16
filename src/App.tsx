@@ -4,7 +4,7 @@
  */
 
 
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -12,76 +12,137 @@ import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import ScrollPersistence from './components/ScrollPersistence';
 import RouteErrorBoundary from './components/RouteErrorBoundary';
-import { CvModalProvider } from './context/CvModalContext';
-import { ScheduleModalProvider } from './context/ScheduleModalContext';
+import { CvModalProvider, useCvModal } from './context/CvModalContext';
+import { ScheduleModalProvider, useScheduleModal } from './context/ScheduleModalContext';
 import { PageTransitionProvider } from './context/PageTransitionContext';
-import { PrivacyModalProvider } from './context/PrivacyModalContext';
+import { PrivacyModalProvider, usePrivacyModal } from './context/PrivacyModalContext';
 import { SplashProvider } from './context/SplashContext';
 import { JournalLanguageProvider } from './context/JournalLanguageContext';
-import CvPasswordModal from './components/CvPasswordModal';
-import ScheduleModal from './components/ScheduleModal';
-import PrivacyModal from './components/PrivacyModal';
 import CookieBanner from './components/CookieBanner';
 import SplashScreen from './components/SplashScreen';
 import PerformanceMonitoring from './components/PerformanceMonitoring';
+import { lazyWithRetry } from './utils/lazyWithRetry';
+import {
+  loadAbout,
+  loadJournal,
+  loadJournalArticle,
+  loadCaseStudy,
+  loadUIKit,
+  loadTypography,
+  loadSplashPreview,
+  loadInteractive3D,
+  preloadInitialRoute,
+} from './utils/routeLoaders';
+import { useSplash } from './context/SplashContext';
 
-const CHUNK_RELOAD_KEY = 'chunk_reload_attempted';
+// Lazy-load secondary routes and on-demand modals to minimize initial JS bundle size
+const About = lazyWithRetry(loadAbout);
+const Journal = lazyWithRetry(loadJournal);
+const JournalArticle = lazyWithRetry(loadJournalArticle);
+const CaseStudy = lazyWithRetry(loadCaseStudy);
+const UIKit = lazyWithRetry(loadUIKit);
+const Typography = lazyWithRetry(loadTypography);
+const SplashPreview = lazyWithRetry(loadSplashPreview);
+const Interactive3D = lazyWithRetry(loadInteractive3D);
+const CvPasswordModal = lazyWithRetry(() => import('./components/CvPasswordModal'));
+const ScheduleModal = lazyWithRetry(() => import('./components/ScheduleModal'));
+const PrivacyModal = lazyWithRetry(() => import('./components/PrivacyModal'));
 
-function isChunkLoadError(error: unknown): boolean {
-  const msg = error instanceof Error ? error.message : String(error ?? '');
-  return (
-    msg.includes('Failed to fetch dynamically imported module') ||
-    msg.includes('Importing a module script failed') ||
-    msg.includes('error loading dynamically imported module') ||
-    msg.includes('Loading chunk') ||
-    msg.includes('ChunkLoadError')
-  );
+function RouteReadySignal({
+  onCommit,
+  children,
+}: {
+  onCommit: () => void;
+  children: React.ReactNode;
+}) {
+  useLayoutEffect(() => {
+    onCommit();
+  }, [onCommit]);
+  return <>{children}</>;
 }
-
-// Automatically recovers once if a stale tab requests an old chunk hash after a new deploy
-function lazyWithRetry<T extends React.ComponentType<any>>(
-  factory: () => Promise<{ default: T }>
-) {
-  return lazy(async () => {
-    try {
-      const mod = await factory();
-      try {
-        sessionStorage.removeItem(CHUNK_RELOAD_KEY);
-      } catch {
-        // Ignore storage access errors
-      }
-      return mod;
-    } catch (error) {
-      if (typeof window !== 'undefined' && isChunkLoadError(error)) {
-        try {
-          const lastReloadPath = sessionStorage.getItem(CHUNK_RELOAD_KEY);
-          if (lastReloadPath !== window.location.pathname) {
-            sessionStorage.setItem(CHUNK_RELOAD_KEY, window.location.pathname);
-            window.location.reload();
-            return new Promise<{ default: T }>(() => {});
-          }
-        } catch {
-          // If sessionStorage is blocked, avoid reload loops and let RouteErrorBoundary handle it
-        }
-      }
-      throw error;
-    }
-  });
-}
-
-// Lazy-load secondary routes to minimize initial JS bundle size
-const About = lazyWithRetry(() => import('./pages/About'));
-const Journal = lazyWithRetry(() => import('./pages/Journal'));
-const JournalArticle = lazyWithRetry(() => import('./pages/JournalArticle'));
-const CaseStudy = lazyWithRetry(() => import('./pages/CaseStudy'));
-const UIKit = lazyWithRetry(() => import('./pages/UIKit'));
-const Typography = lazyWithRetry(() => import('./pages/Typography'));
-const SplashPreview = lazyWithRetry(() => import('./pages/SplashPreview'));
-const Interactive3D = lazyWithRetry(() => import('./pages/Interactive3D'));
 
 function AppContent() {
   const location = useLocation();
   const isSplashPage = location.pathname === '/splash' || location.pathname === '/animation' || location.pathname === '/blueprint';
+  const { isSplashActive } = useSplash();
+  const { isCvModalOpen } = useCvModal();
+  const { isScheduleModalOpen } = useScheduleModal();
+  const { isPrivacyOpen } = usePrivacyModal();
+
+  const [isInitialRouteCommitted, setIsInitialRouteCommitted] = useState(
+    () => !preloadInitialRoute(typeof window !== 'undefined' ? window.location.pathname : '/')
+  );
+
+  const handleRouteCommit = React.useCallback(() => {
+    setIsInitialRouteCommitted(true);
+  }, []);
+
+  // Reveal app immediately if splash overlay covers the screen or once fonts + initial lazy route commit (preventing FOUT and blank frames)
+  useLayoutEffect(() => {
+    const win = window as Window & { __appMounted?: boolean };
+    win.__appMounted = true;
+
+    const reveal = () => {
+      document.documentElement.classList.remove('js-loading');
+    };
+
+    if (isSplashActive) {
+      reveal();
+      return;
+    }
+
+    const fontsAlreadyLoaded = typeof document.fonts !== 'undefined' && document.fonts.status === 'loaded';
+
+    if (isInitialRouteCommitted && fontsAlreadyLoaded) {
+      reveal();
+      return;
+    }
+
+    let cancelled = false;
+    const withTimeout = (promise: Promise<unknown>, ms: number) =>
+      Promise.race([promise.catch(() => null), new Promise((resolve) => setTimeout(resolve, ms))]);
+
+    const fontsWait =
+      typeof document.fonts !== 'undefined' && !fontsAlreadyLoaded
+        ? withTimeout(document.fonts.ready, 250)
+        : Promise.resolve();
+
+    // If the lazy route hasn't committed yet, wait for it (or reveal after 700ms safety cap)
+    const fallbackTimer = window.setTimeout(() => {
+      if (!cancelled) reveal();
+    }, 700);
+
+    if (isInitialRouteCommitted) {
+      fontsWait.then(() => {
+        if (!cancelled) {
+          window.clearTimeout(fallbackTimer);
+          reveal();
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [isSplashActive, isInitialRouteCommitted]);
+
+  // Latch modal mounts on first open so modal bundles stay unloaded until needed, while preserving exit animations
+  const [hasLoadedCvModal, setHasLoadedCvModal] = useState(isCvModalOpen);
+  const [hasLoadedScheduleModal, setHasLoadedScheduleModal] = useState(isScheduleModalOpen);
+  const [hasLoadedPrivacyModal, setHasLoadedPrivacyModal] = useState(isPrivacyOpen);
+
+  useEffect(() => {
+    if (isCvModalOpen && !hasLoadedCvModal) setHasLoadedCvModal(true);
+  }, [isCvModalOpen, hasLoadedCvModal]);
+
+  useEffect(() => {
+    if (isScheduleModalOpen && !hasLoadedScheduleModal) setHasLoadedScheduleModal(true);
+  }, [isScheduleModalOpen, hasLoadedScheduleModal]);
+
+  useEffect(() => {
+    if (isPrivacyOpen && !hasLoadedPrivacyModal) setHasLoadedPrivacyModal(true);
+  }, [isPrivacyOpen, hasLoadedPrivacyModal]);
 
   return (
     <>
@@ -105,41 +166,41 @@ function AppContent() {
           <main>
             <RouteErrorBoundary resetKey={location.pathname}>
               <Suspense fallback={<div className="min-h-screen bg-[#080808]" />}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/book" element={<Home />} />
-                  <Route path="/schedule" element={<Home />} />
-                  <Route path="/call" element={<Home />} />
-                  <Route path="/book-call" element={<Home />} />
-                  <Route path="/intro-call" element={<Home />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/journal" element={<Journal />} />
-                  <Route path="/journal/:slug" element={<JournalArticle />} />
-                  <Route path="/case-study/:id" element={<CaseStudy />} />
-                  <Route path="/work/:id" element={<CaseStudy />} />
-                  <Route path="/ui-kit" element={<UIKit />} />
-                  <Route path="/typography" element={<Typography />} />
-                  <Route path="/design-system/typography" element={<Typography />} />
-                  <Route path="/splash" element={<SplashPreview />} />
-                  <Route path="/animation" element={<SplashPreview />} />
-                  <Route path="/blueprint" element={<SplashPreview />} />
-                  <Route path="/404" element={<Interactive3D />} />
-                  <Route path="*" element={<Interactive3D />} />
-                </Routes>
+                <RouteReadySignal onCommit={handleRouteCommit}>
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/book" element={<Home />} />
+                    <Route path="/schedule" element={<Home />} />
+                    <Route path="/call" element={<Home />} />
+                    <Route path="/book-call" element={<Home />} />
+                    <Route path="/intro-call" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/journal" element={<Journal />} />
+                    <Route path="/journal/:slug" element={<JournalArticle />} />
+                    <Route path="/case-study/:id" element={<CaseStudy />} />
+                    <Route path="/work/:id" element={<CaseStudy />} />
+                    <Route path="/ui-kit" element={<UIKit />} />
+                    <Route path="/typography" element={<Typography />} />
+                    <Route path="/design-system/typography" element={<Typography />} />
+                    <Route path="/splash" element={<SplashPreview />} />
+                    <Route path="/animation" element={<SplashPreview />} />
+                    <Route path="/blueprint" element={<SplashPreview />} />
+                    <Route path="/404" element={<Interactive3D />} />
+                    <Route path="*" element={<Interactive3D />} />
+                  </Routes>
+                </RouteReadySignal>
               </Suspense>
             </RouteErrorBoundary>
           </main>
           {!isSplashPage && <Footer />}
         </div>
 
-        {/* CV Protected Document Access Modal */}
-        <CvPasswordModal />
-
-        {/* Interactive Google Calendar Booking Modal */}
-        <ScheduleModal />
-
-        {/* Privacy Policy Modal */}
-        <PrivacyModal />
+        {/* On-demand Modals */}
+        <Suspense fallback={null}>
+          {hasLoadedCvModal && <CvPasswordModal />}
+          {hasLoadedScheduleModal && <ScheduleModal />}
+          {hasLoadedPrivacyModal && <PrivacyModal />}
+        </Suspense>
         
         {/* Cookie Consent Banner */}
         <CookieBanner />

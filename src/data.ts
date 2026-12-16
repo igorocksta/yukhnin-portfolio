@@ -85,9 +85,9 @@ export const ALL_PROJECTS: Project[] = [
     role: 'Lead Product Designer',
     description: 'Modernized a 30-year-old enterprise platform with a 220+ component design system, cutting design-to-development time by 30–40%.',
     mobileDescription: '220+ components. 30–40% faster delivery.',
-    image: '/Scene 8.jpg',
-    cardImage: '/Scene 8-card.jpg',
-    bannerImage: '/Erwin/Pics/laptop static.png',
+    image: '/Scene 8-card.webp',
+    cardImage: '/Scene 8-card.webp',
+    bannerImage: '/Erwin/Pics/laptop static.webp',
     tags: ['Enterprise SaaS', 'Data Management', 'Design Systems'],
     year: '2025-2026',
     readingTime: '6 min',
@@ -105,9 +105,9 @@ export const ALL_PROJECTS: Project[] = [
       'Users: data architects and engineers managing logical/physical models, metadata governance, and integrations with modern data platforms.'
     ],
     stats: [
-      { value: '30 — 40%', label: 'Reduction in design-to-development time' },
-      { value: '220+', label: 'Scalable UI components built from scratch' },
-      { value: '6', label: 'Surface types unified across the product' }
+      { value: '20–30%', label: 'Faster task completion.' },
+      { value: '220+', label: 'Scalable UI components built from scratch.' },
+      { value: '6', label: 'Surface types unified across the product.' }
     ],
     challengeText: "Erwin Data Modeler had been the backbone of Fortune 500 data teams for over 30 years — but the interface had never kept pace with the product. Decades of accumulated UI debt had left expert users slowed down not by their data, but by the tool itself.",
     resultsItems: [
@@ -131,8 +131,8 @@ export const ALL_PROJECTS: Project[] = [
         num: "Three",
         badge: "Less Time Lost to UI",
         tag: "Hierarchy",
-        text: "Information hierarchy improvements made complex canvas views with 500+ entities faster to navigate — reducing daily friction for expert users.",
-        mobileText: "Improved hierarchy made complex canvas views with 500+ entities faster to navigate — reducing friction for expert users.",
+        text: "Clearer information hierarchy made complex canvas views easier to navigate. Employees reported spending less time completing daily tasks.",
+        mobileText: "Clearer information hierarchy made complex canvas views easier to navigate. Employees reported spending less time completing daily tasks.",
         image: "/Erwin/Slider/Erwin/Less%20Time%20Lost%20to%20UI.png"
       },
       {
@@ -204,8 +204,8 @@ export const ALL_PROJECTS: Project[] = [
     role: 'Senior UX Designer',
     description: 'Sole product designer, from brand identity to final UI — shipped across iOS, Android and Apple Watch.',
     mobileDescription: 'Designed a sports-tech app from scratch — brand to final UI.',
-    image: '/TAG splash1.png',
-    cardImage: '/TAG splash1-card.png',
+    image: '/TAG splash1.webp',
+    cardImage: '/TAG splash1-card.webp',
     tags: ['B2C Mobile', 'iOS', 'Android', 'Bluetooth Technology', 'Sports App'],
     year: '2024-2025',
     readingTime: '5 min',
@@ -221,9 +221,10 @@ export const ALL_PROJECTS: Project[] = [
       'Users: Athletes and coaches who need instant, readable performance feedback during outdoor training sessions — often in motion, in bright daylight, and between reps.'
     ],
     stats: [
-      { value: '0 → 1', label: 'Full product designed from scratch — brand, UX and UI' },
-      { value: '3', label: 'Platforms shipped — iOS, Android and Apple Watch' },
-      { value: '10 → 6', label: 'Onboarding screens, from the client’s original concept to what shipped' }
+      { value: '0 → 1', label: 'Full product designed from scratch — brand, UX and UI.' },
+      { value: '3', label: 'Platforms shipped — iOS, Android and Apple Watch.' },
+      { value: '10 → 6', label: 'Onboarding screens, from the client’s original concept to what shipped.' },
+      { value: '4.6', label: 'App Store rating.\n4.4 stars and 5K+ installs on Google Play.' }
     ],
     challengeText: "TAG Sports had a radar prototype still under active testing, but no app to make it usable. Without software, athletes couldn’t connect to it, view their data, or share results. The hardware was still evolving. The product didn’t exist at all.",
     challengeQuote: "“The hardware existed. The product didn’t.”",

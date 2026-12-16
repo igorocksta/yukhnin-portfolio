@@ -31,7 +31,7 @@ export default function JournalArticle() {
   const { language, t } = useJournalLang();
   const [copiedLink, setCopiedLink] = useState(false);
   const [openTakeawayIdx, setOpenTakeawayIdx] = useState<number | null>(0);
-  const [uploadedImage, setUploadedImage] = useState<string | null>('/article/article%20pic2.png');
+  const [uploadedImage, setUploadedImage] = useState<string | null>('/article/article%20pic2.webp');
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

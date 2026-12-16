@@ -235,7 +235,7 @@ export default function StatsStrip() {
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-x-6 gap-y-6 sm:gap-y-8 items-start">
           {/* Left Side: Summary statement with dynamic animated transition */}
-          <div className="col-span-1 sm:col-span-2 flex flex-col justify-between h-full min-h-0 sm:min-h-[160px]">
+          <div className="col-span-1 sm:col-span-2 flex flex-col justify-between h-full min-h-[168px] sm:min-h-[160px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide}
@@ -274,7 +274,7 @@ export default function StatsStrip() {
           </div>
 
           {/* Right Side: Columns dynamically shifting depending on the active slide */}
-          <div className="col-span-1 sm:col-span-2">
+          <div className="col-span-1 sm:col-span-2 min-h-[208px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide}

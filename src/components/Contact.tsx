@@ -2,7 +2,6 @@
 import React, { useState, useRef, useEffect, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, Send, ChevronDown, ArrowLeft, ArrowRight, Check, AlertCircle, Sparkles } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { CONTACT_INFO } from '../data';
 import { TextReveal, EyebrowReveal } from './TextReveal';
 import { validateEmail, getDomainSuggestions } from '../utils/emailValidation';
@@ -102,7 +101,10 @@ export default function Contact() {
     if (currentStep === 7) {
       const brandColors = ['#ff6900', '#ff851a', '#155dfc', '#3b82f6', '#ffffff'];
 
-      const runConfetti = () => {
+      let isCancelled = false;
+      const runConfetti = async () => {
+        const { default: confetti } = await import('canvas-confetti');
+        if (isCancelled) return;
         const rect = formCardRef.current?.getBoundingClientRect();
         const originX = rect ? Math.max(0.05, Math.min(0.95, (rect.left + rect.width / 2) / window.innerWidth)) : 0.5;
         const originY = rect ? Math.max(0.05, Math.min(0.95, (rect.top + rect.height * 0.25) / window.innerHeight)) : 0.4;
@@ -122,6 +124,7 @@ export default function Contact() {
 
         // Burst 2: Left cannon shooting outwards beyond the form
         setTimeout(() => {
+          if (isCancelled) return;
           confetti({
             particleCount: 45,
             angle: 60,
@@ -135,6 +138,7 @@ export default function Contact() {
 
         // Burst 3: Right cannon shooting outwards beyond the form
         setTimeout(() => {
+          if (isCancelled) return;
           confetti({
             particleCount: 45,
             angle: 120,
@@ -147,9 +151,12 @@ export default function Contact() {
         }, 300);
       };
 
-      const timer = setTimeout(runConfetti, 50);
+      const timer = setTimeout(() => {
+        void runConfetti();
+      }, 50);
 
       return () => {
+        isCancelled = true;
         clearTimeout(timer);
       };
     }

@@ -39,7 +39,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     readingTime: '7 min read',
     category: 'Product Design & AI',
     tags: ['AI Tools', 'Figma', 'Portfolio', 'Product Design', 'Vercel'],
-    image: '/article_o.png',
+    image: '/article_o.webp',
     content: {
       lead: [
         'I already had a portfolio in Notion. But I’m currently looking for my next role, and I thought a website of my own would help me present my experience more clearly. Not just show a few projects, but explain what I do and the kinds of problems I work on.',
@@ -179,7 +179,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     readingTime: '6 min read',
     category: 'Mobile & IoT',
     tags: ['Mobile UX', 'Hardware Pairing', 'iOS', 'Wearables'],
-    image: '/TAG splash1-card.png',
+    image: '/TAG splash1-card.webp',
     content: {
       lead: 'Designing companion software for physical hardware is one of the most unforgiving design challenges in tech. When software disconnects from hardware on a baseball field or driving range, the athlete blames the entire product, not the Bluetooth protocol.',
       sections: [
@@ -218,7 +218,7 @@ export const UKRAINIAN_POST_TRANSLATIONS: Record<string, Partial<JournalPost>> =
     readingTime: '7 хв читання',
     category: 'Продуктовий дизайн & AI',
     tags: ['AI Інструменти', 'Figma', 'Портфоліо', 'Продуктовий дизайн', 'Vercel'],
-    image: '/article_o.png',
+    image: '/article_o.webp',
     date: '24 жовтня 2026',
     content: {
       lead: [
@@ -393,7 +393,7 @@ export const RUSSIAN_POST_TRANSLATIONS: Record<string, Partial<JournalPost>> = {
     readingTime: '7 мин чтения',
     category: 'Продуктовый дизайн & AI',
     tags: ['AI Инструменты', 'Figma', 'Портфолио', 'Продуктовый дизайн', 'Vercel'],
-    image: '/article_o.png',
+    image: '/article_o.webp',
     date: '24 октября 2026',
     content: {
       lead: [

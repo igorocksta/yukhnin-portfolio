@@ -175,7 +175,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative w-full min-h-[100dvh] flex flex-col justify-end pt-28 sm:pt-28 md:pt-32 pb-8 md:pb-12 lg:pb-16 mb-0">
+    <section className="relative w-full min-h-[100svh] flex flex-col justify-end pt-28 sm:pt-28 md:pt-32 pb-8 md:pb-12 lg:pb-16 mb-0">
       {/* Background glow */}
       <div className="absolute top-1/2 -right-24 w-64 h-64 bg-blue-600/25 blur-[100px] rounded-full pointer-events-none lg:hidden transform-gpu will-change-transform" />
 

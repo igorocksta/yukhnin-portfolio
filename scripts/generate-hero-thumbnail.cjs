@@ -3,11 +3,11 @@ const fs = require('fs');
 const path = require('path');
 
 const SOCIAL_COVERS = [
-  { outName: 'og-case-study-erwin.png', srcRel: '../public/Erwin/Pics/laptop static.png' },
-  { outName: 'og-case-study-tag.png', srcRel: '../public/TAG splash1.png' },
+  { outName: 'og-case-study-erwin.png', srcRel: '../public/Erwin/Pics/laptop static.webp' },
+  { outName: 'og-case-study-tag.png', srcRel: '../public/TAG splash1.webp' },
   { outName: 'og-case-study-velo.png', srcRel: '../public/Cat 1.png' },
-  { outName: 'og-journal-post-1.png', srcRel: '../public/article_o.png' },
-  { outName: 'og-journal-post-3.png', srcRel: '../public/TAG splash1-card.png' },
+  { outName: 'og-journal-post-1.png', srcRel: '../public/article_o.webp' },
+  { outName: 'og-journal-post-3.png', srcRel: '../public/TAG splash1-card.webp' },
 ];
 
 async function generateSocialCovers(targets) {

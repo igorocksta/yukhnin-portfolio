@@ -65,36 +65,48 @@ const SERVICES_DATA: ServiceItem[] = [
 interface ServiceCardProps {
   key?: any;
   item: any;
+  isExpanded: boolean;
   onClick: (e: any) => void;
   hasDragged: boolean;
 }
 
-function ServiceCard({ item, onClick, hasDragged }: ServiceCardProps) {
+function ServiceCard({ item, isExpanded, onClick, hasDragged }: ServiceCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const mouseX = useSpring(0, { stiffness: 400, damping: 40 });
   const mouseY = useSpring(0, { stiffness: 400, damping: 40 });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const isOpen = isExpanded || isHovered;
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
   };
 
-  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
     setIsHovered(true);
   };
-  const handleMouseLeave = () => setIsHovered(false);
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    setIsHovered(false);
+  };
 
   return (
     <div 
       onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="flex-[0_0_calc(88%+8px)] sm:flex-[0_0_80%] lg:flex-[0_0_calc((100%-24px)/2)] min-h-[314px] sm:min-h-[248px] h-[314px] sm:h-[248px] relative rounded-2xl p-[1px] cursor-pointer group select-none transition-shadow duration-500 bg-white/[0.12] overflow-hidden"
+      onPointerMove={handlePointerMove}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      aria-expanded={isOpen}
+      className={`flex-[0_0_calc(88%+8px)] sm:flex-[0_0_80%] lg:flex-[0_0_calc((100%-24px)/2)] min-h-[314px] sm:min-h-[248px] h-[314px] sm:h-[248px] relative rounded-2xl p-[1px] cursor-pointer group select-none transition-colors duration-500 overflow-hidden bg-white/[0.12] ${
+        isExpanded ? 'sm:bg-[#ff6900]/45' : ''
+      }`}
     >
       {/* Hover border effect layer - hidden on mobile to disable orange radial glow */}
       <motion.div 
@@ -105,7 +117,7 @@ function ServiceCard({ item, onClick, hasDragged }: ServiceCardProps) {
         }}
       />
       
-      <div className="w-full h-full bg-[#0d0d0d] sm:group-hover:bg-[#080808] rounded-[15px] relative overflow-hidden transition-colors duration-500 z-10">
+      <div className={`w-full h-full bg-[#0d0d0d] ${isOpen ? 'sm:bg-[#080808]' : ''} rounded-[15px] relative overflow-hidden transition-colors duration-500 z-10`}>
 
         {/* Hover inner glow following mouse - hidden on mobile to disable orange radial glow */}
         <motion.div 
@@ -121,26 +133,26 @@ function ServiceCard({ item, onClick, hasDragged }: ServiceCardProps) {
         <div className="absolute inset-0 flex flex-col p-6 sm:p-8 text-left z-10">
           {/* Top Row: Icon and Number */}
           <div className="flex items-center justify-between w-full mb-4">
-            <div className="w-14 h-14 sm:w-12 sm:h-12 rounded-xl bg-white/[0.05] flex items-center justify-center transition-all duration-500 ease-out sm:group-hover:bg-[#ff6900]/10">
-              <item.icon className="w-[30px] h-[30px] sm:w-6 sm:h-6 text-white opacity-80 sm:opacity-60 sm:group-hover:opacity-100 sm:group-hover:text-[#ff6900] sm:group-hover:scale-110 transition-all duration-500 ease-out stroke-[1.5]" />
+            <div className={`w-14 h-14 sm:w-12 sm:h-12 rounded-xl bg-white/[0.05] flex items-center justify-center transition-all duration-500 ease-out ${isOpen ? 'sm:bg-[#ff6900]/10' : ''}`}>
+              <item.icon className={`w-[30px] h-[30px] sm:w-6 sm:h-6 text-white opacity-80 sm:opacity-60 transition-all duration-500 ease-out stroke-[1.5] ${isOpen ? 'sm:opacity-100 sm:text-[#ff6900] sm:scale-110' : ''}`} />
             </div>
-            <span className="font-sans text-[12px] font-light uppercase tracking-widest text-white/40 sm:text-white/30 sm:group-hover:text-[#ff6900] transition-colors duration-500 ease-out relative -top-2 sm:-top-4">
+            <span className={`font-sans text-[12px] font-light uppercase tracking-widest text-white/40 sm:text-white/30 transition-colors duration-500 ease-out relative -top-2 sm:-top-4 ${isOpen ? 'sm:text-[#ff6900]' : ''}`}>
               {item.num}
             </span>
           </div>
 
-          {/* Middle: Title and Description - always expanded on mobile */}
+          {/* Middle: Title and Description - always expanded on mobile, hover/tap on sm+ */}
           <div className="flex-1 flex flex-col justify-end overflow-hidden">
-            {/* Horizontal Divider Line that hides on hover on desktop, hidden on mobile */}
-            <div className="h-[1px] w-full bg-white/[0.12] mb-4 opacity-0 sm:opacity-100 sm:group-hover:opacity-0 transition-opacity duration-500 ease-out" />
+            {/* Horizontal Divider Line that hides when expanded on sm+, hidden on mobile */}
+            <div className={`h-[1px] w-full bg-white/[0.12] mb-4 opacity-0 sm:opacity-100 transition-opacity duration-500 ease-out ${isOpen ? 'sm:opacity-0' : ''}`} />
 
             <div className="transition-transform duration-500 ease-out">
               <h3 className="text-[20px] leading-[28px] font-dm-sans font-extrabold tracking-[-0.02em] text-[#f9f9f9] transition-transform duration-500 ease-out">
                 {item.title}
               </h3>
-              <div className="grid grid-rows-[1fr] sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out">
+              <div className={`grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out ${isOpen ? 'sm:grid-rows-[1fr]' : 'sm:grid-rows-[0fr]'}`}>
                 <div className="overflow-hidden">
-                  <p className="text-[15px] leading-[22px] text-white/60 font-light mt-4 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-500 ease-out transform translate-y-0 sm:translate-y-2 sm:group-hover:translate-y-0">
+                  <p className={`text-[15px] leading-[22px] text-white/60 font-light mt-4 opacity-100 transition-all duration-500 ease-out transform translate-y-0 ${isOpen ? 'sm:opacity-100 sm:translate-y-0' : 'sm:opacity-0 sm:translate-y-2'}`}>
                     {item.desc}
                   </p>
                 </div>
@@ -149,7 +161,7 @@ function ServiceCard({ item, onClick, hasDragged }: ServiceCardProps) {
           </div>
 
           {/* Grey Arrow pointing up-right in the bottom right corner */}
-          <div className="absolute bottom-8 right-5 md:right-8 text-[#555555] opacity-0 sm:opacity-100 transition-all duration-400 ease-out sm:group-hover:opacity-0 sm:group-hover:translate-x-1 sm:group-hover:-translate-y-1 pointer-events-none hidden sm:block">
+          <div className={`absolute bottom-8 right-5 md:right-8 text-[#555555] opacity-0 sm:opacity-100 transition-all duration-400 ease-out pointer-events-none hidden sm:block ${isOpen ? 'sm:opacity-0 sm:translate-x-1 sm:-translate-y-1' : ''}`}>
             <ArrowUpRight className="w-[18px] h-[18px] stroke-[1.5]" />
           </div>
         </div>
@@ -166,6 +178,7 @@ export default function Services() {
   const [isLargeScreen, setIsLargeScreen] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   // Drag states
@@ -202,12 +215,14 @@ export default function Services() {
   const handlePrev = () => {
     if (!isTransitionEnabled) return;
     const step = isLargeScreen ? 2 : 1;
+    setExpandedIdx(null);
     setCurrentIndex((prev) => prev - step);
   };
 
   const handleNext = () => {
     if (!isTransitionEnabled) return;
     const step = isLargeScreen ? 2 : 1;
+    setExpandedIdx(null);
     setCurrentIndex((prev) => prev + step);
   };
 
@@ -241,9 +256,11 @@ export default function Services() {
     if (hasDragged) {
       if (dragOffset < -threshold) {
         // Swiped left -> next
+        setExpandedIdx(null);
         setCurrentIndex((prev) => prev + step);
       } else if (dragOffset > threshold) {
         // Swiped right -> prev
+        setExpandedIdx(null);
         setCurrentIndex((prev) => prev - step);
       }
     }
@@ -383,16 +400,28 @@ export default function Services() {
                   }}
                 >
                   {extendedServices.map((item, idx) => {
+                    const isVisibleSlot = idx === currentIndex || (isLargeScreen && idx === currentIndex + 1);
                     return (
-                      <ServiceCard key={idx} item={item} hasDragged={hasDragged} onClick={(e) => {
+                      <ServiceCard
+                        key={idx}
+                        item={item}
+                        isExpanded={expandedIdx === idx}
+                        hasDragged={hasDragged}
+                        onClick={(e) => {
                           if (hasDragged) {
                             e.preventDefault();
                             e.stopPropagation();
                             return;
                           }
                           if (!isTransitionEnabled) return;
-                          setCurrentIndex(idx);
-                        }} />
+                          if (isVisibleSlot) {
+                            setExpandedIdx((prev) => (prev === idx ? null : idx));
+                          } else {
+                            setCurrentIndex(idx);
+                            setExpandedIdx(idx);
+                          }
+                        }}
+                      />
                     );
                   })}
                 </div>

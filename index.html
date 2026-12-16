@@ -8,6 +8,26 @@
     <meta http-equiv="Expires" content="0" />
 
     <script>
+      // Mark document as JS-loading before first paint so static SEO markup inside #root never flashes
+      (function () {
+        var rootEl = document.documentElement;
+        if (rootEl) {
+          rootEl.classList.add('js-loading');
+          var revealFallback = function () {
+            if (!window.__appMounted) {
+              rootEl.classList.remove('js-loading');
+            }
+          };
+          // Safety net: reveal static fallback if module script loading fails or stalls
+          window.addEventListener('error', function (e) {
+            if (e && e.target && e.target.tagName === 'SCRIPT') {
+              revealFallback();
+            }
+          }, true);
+          window.setTimeout(revealFallback, 5000);
+        }
+      })();
+
       // Disable automatic browser scroll restoration & guarantee start at top on home page
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
@@ -18,16 +38,21 @@
         if (document.body) document.body.scrollTop = 0;
       }
     </script>
-    
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8H2BGFTB4"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    <style>
+      html, body { background-color: #080808; color: #ffffff; }
+      html.js-loading #root {
+        visibility: hidden;
+        opacity: 0;
+        max-height: 100svh;
+        overflow: hidden;
+        pointer-events: none;
+      }
+    </style>
 
-      gtag('config', 'G-F8H2BGFTB4');
-    </script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..800;1,400..800&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&family=Inter:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
     <!-- Primary Meta Tags -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -122,10 +147,15 @@
     }
     </script>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..800;1,400..800&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&family=Inter:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Google tag (gtag.js) - Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8H2BGFTB4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-F8H2BGFTB4');
+    </script>
   </head>
   <body>
 
