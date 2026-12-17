@@ -221,7 +221,7 @@ function DraggableCard({
               </div>
             ) : (
               <div className="px-2 py-1 bg-white/10 border border-white/20 rounded backdrop-blur-md">
-                <span className="text-[8px] font-mono tracking-[0.2em] uppercase text-white/90 block text-center">{card.year}</span>
+                <span className="text-[8px] font-sans tracking-[0.2em] uppercase text-white/90 block text-center">{card.year}</span>
               </div>
             )}
           </div>

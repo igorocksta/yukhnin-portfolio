@@ -105,7 +105,7 @@ export default function UIKit() {
               </div>
               <div className="flex items-center gap-2 text-xs text-white/50">
                 <span>Current Step:</span>
-                <span className="font-mono text-[#ff6900] font-bold">0{sandboxStep} / 05</span>
+                <span className="font-sans text-[#ff6900] font-bold">0{sandboxStep} / 05</span>
               </div>
             </div>
 
@@ -246,7 +246,7 @@ export default function UIKit() {
               {/* Right Column: Step & State Controls for Testing */}
               <div className="lg:col-span-5 p-6 rounded-2xl bg-[#0a0a0a] border border-white/[0.12] space-y-6">
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#ff6900] font-mono">FIGMA SPEC // ANATOMY</span>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#ff6900] font-sans">FIGMA SPEC // ANATOMY</span>
                   <h3 className="text-lg font-bold text-white mt-1">Multi-Step Card Specifications</h3>
                   <p className="text-xs text-white/50 mt-1 font-light leading-relaxed">
                     Карточка построена по принципу двух вложенных контейнеров с математически выверенным радиусом: внешний `rounded-2xl` (16px) с padding `4px` и внутренний `rounded-xl` (12px = 16px - 4px).
@@ -255,13 +255,13 @@ export default function UIKit() {
 
                 {/* Quick Step Switcher */}
                 <div className="space-y-2">
-                  <span className="text-xs font-mono text-white/60">Switch Active Step:</span>
+                  <span className="text-xs font-sans text-white/60">Switch Active Step:</span>
                   <div className="grid grid-cols-5 gap-2">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <button
                         key={s}
                         onClick={() => setSandboxStep(s)}
-                        className={`py-2 rounded-lg text-xs font-mono font-medium border transition-all cursor-pointer ${
+                        className={`py-2 rounded-lg text-xs font-sans font-medium border transition-all cursor-pointer ${
                           sandboxStep === s
                             ? 'bg-[#ff6900] border-[#ff6900] text-white shadow-[0_0_12px_rgba(255,105,0,0.3)]'
                             : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
@@ -275,8 +275,8 @@ export default function UIKit() {
 
                 {/* Copy CSS Tokens for Figma */}
                 <div className="space-y-3 pt-4 border-t border-white/[0.08]">
-                  <span className="text-xs font-mono text-white/60">Figma Design System Tokens:</span>
-                  <div className="space-y-2 text-xs font-mono">
+                  <span className="text-xs font-sans text-white/60">Figma Design System Tokens:</span>
+                  <div className="space-y-2 text-xs font-sans">
                     <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.08]">
                       <span className="text-white/50">Outer Border Gradient:</span>
                       <button
@@ -334,14 +334,14 @@ export default function UIKit() {
                   <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                   A. Text Input Fields (States & Edge Cases)
                 </h3>
-                <span className="text-xs font-mono text-white/40">Height: 52px (py-4 px-4) · Radius: 16px</span>
+                <span className="text-xs font-sans text-white/40">Height: 52px (py-4 px-4) · Radius: 16px</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
                 {/* State: Default / Idle */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] space-y-3">
-                  <div className="flex justify-between items-center text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-sans">
                     <span className="text-white/80 font-medium">1. Default / Idle</span>
                     <span className="text-white/40">border-white/[0.12]</span>
                   </div>
@@ -356,7 +356,7 @@ export default function UIKit() {
 
                 {/* State: Hover */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] space-y-3">
-                  <div className="flex justify-between items-center text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-sans">
                     <span className="text-white/80 font-medium">2. Hover State</span>
                     <span className="text-white/60">border-white/30</span>
                   </div>
@@ -371,7 +371,7 @@ export default function UIKit() {
 
                 {/* State: Focused / Active (Orange Border) */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-[#ff6900]/30 space-y-3 shadow-[0_0_24px_rgba(255,105,0,0.06)]">
-                  <div className="flex justify-between items-center text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-sans">
                     <span className="text-[#ff6900] font-medium">3. Focus / Active</span>
                     <span className="text-[#ff6900]">border-[#ff6900]</span>
                   </div>
@@ -389,7 +389,7 @@ export default function UIKit() {
 
                 {/* State: Filled (Value entered) */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] space-y-3">
-                  <div className="flex justify-between items-center text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-sans">
                     <span className="text-white/80 font-medium">4. Filled State</span>
                     <span className="text-emerald-400">Valid</span>
                   </div>
@@ -404,7 +404,7 @@ export default function UIKit() {
 
                 {/* State: Error / Invalid */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-rose-500/30 space-y-3">
-                  <div className="flex justify-between items-center text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-sans">
                     <span className="text-rose-400 font-medium">5. Error / Invalid</span>
                     <span className="text-rose-400">border-rose-500</span>
                   </div>
@@ -419,7 +419,7 @@ export default function UIKit() {
 
                 {/* State: Disabled */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] space-y-3 opacity-60">
-                  <div className="flex justify-between items-center text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-sans">
                     <span className="text-white/50 font-medium">6. Disabled</span>
                     <span className="text-white/30">cursor-not-allowed</span>
                   </div>
@@ -443,14 +443,14 @@ export default function UIKit() {
                   <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                   B. Action Buttons & Navigation Controls
                 </h3>
-                <span className="text-xs font-mono text-white/40">Height: 44px · Radius: 9999px (Pill)</span>
+                <span className="text-xs font-sans text-white/40">Height: 44px · Radius: 9999px (Pill)</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
                 {/* Button State: Disabled / Initial Empty Step */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] flex flex-col justify-between h-[180px]">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-white font-medium">1. Disabled Button</p>
                     <p className="text-[10px] text-white/30">Когда поле не заполнено</p>
                   </div>
@@ -463,12 +463,12 @@ export default function UIKit() {
                       <ArrowRight size={14} />
                     </button>
                   </div>
-                  <span className="text-[10px] font-mono text-white/30 text-center">bg-white/5 text-white/20</span>
+                  <span className="text-[10px] font-sans text-white/30 text-center">bg-white/5 text-white/20</span>
                 </div>
 
                 {/* Button State: Default Active / Ready */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] flex flex-col justify-between h-[180px]">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-white font-medium">2. Ready / Active</p>
                     <p className="text-[10px] text-white/30">Поле заполнено</p>
                   </div>
@@ -480,12 +480,12 @@ export default function UIKit() {
                       <ArrowRight size={14} />
                     </button>
                   </div>
-                  <span className="text-[10px] font-mono text-[#ff6900] text-center">bg-[#ff6900]</span>
+                  <span className="text-[10px] font-sans text-[#ff6900] text-center">bg-[#ff6900]</span>
                 </div>
 
                 {/* Button State: Hover / Glow */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-[#ff6900]/30 flex flex-col justify-between h-[180px] shadow-[0_0_20px_rgba(255,105,0,0.08)]">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-[#ff6900] font-medium">3. Hover + Glow</p>
                     <p className="text-[10px] text-white/30">При наведении мыши</p>
                   </div>
@@ -497,12 +497,12 @@ export default function UIKit() {
                       <ArrowRight size={14} />
                     </button>
                   </div>
-                  <span className="text-[10px] font-mono text-[#ff6900] text-center">shadow-[0_0_20px_rgba(255,105,0,0.5)]</span>
+                  <span className="text-[10px] font-sans text-[#ff6900] text-center">shadow-[0_0_20px_rgba(255,105,0,0.5)]</span>
                 </div>
 
                 {/* Button State: Secondary Back Button */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] flex flex-col justify-between h-[180px]">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-white font-medium">4. Back / Secondary</p>
                     <p className="text-[10px] text-white/30">Кнопка «Назад»</p>
                   </div>
@@ -514,7 +514,7 @@ export default function UIKit() {
                       <ArrowLeft size={14} /> (Hovered)
                     </button>
                   </div>
-                  <span className="text-[10px] font-mono text-white/40 text-center">text-white/40 → text-white</span>
+                  <span className="text-[10px] font-sans text-white/40 text-center">text-white/40 → text-white</span>
                 </div>
 
               </div>
@@ -528,14 +528,14 @@ export default function UIKit() {
                   <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                   C. Stepper Indicators (32x32px Circular Indicators)
                 </h3>
-                <span className="text-xs font-mono text-white/40">Size: 32x32px · Border: 1.5px</span>
+                <span className="text-xs font-sans text-white/40">Size: 32x32px · Border: 1.5px</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
                 {/* Inactive / Upcoming */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] space-y-4">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-white font-medium">1. Upcoming / Inactive</p>
                     <p className="text-[10px] text-white/30">Предстоящие шаги</p>
                   </div>
@@ -544,12 +544,12 @@ export default function UIKit() {
                       3
                     </div>
                   </div>
-                  <p className="text-[10px] font-mono text-white/30 text-center">border-white/25 text-white/25</p>
+                  <p className="text-[10px] font-sans text-white/30 text-center">border-white/25 text-white/25</p>
                 </div>
 
                 {/* Active / Current Step */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.18] space-y-4 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-white font-medium">2. Active / Current</p>
                     <p className="text-[10px] text-white/30">Текущий открытый шаг</p>
                   </div>
@@ -558,12 +558,12 @@ export default function UIKit() {
                       1
                     </div>
                   </div>
-                  <p className="text-[10px] font-mono text-white/70 text-center">border-[#f5f5f5] shadow-[0_0_16px]</p>
+                  <p className="text-[10px] font-sans text-white/70 text-center">border-[#f5f5f5] shadow-[0_0_16px]</p>
                 </div>
 
                 {/* Completed Step */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] space-y-4">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-white font-medium">3. Completed Step</p>
                     <p className="text-[10px] text-white/30">Уже пройденный шаг</p>
                   </div>
@@ -572,26 +572,26 @@ export default function UIKit() {
                       ✓
                     </div>
                   </div>
-                  <p className="text-[10px] font-mono text-white/50 text-center">bg-[#2a2a2a] text-white/90</p>
+                  <p className="text-[10px] font-sans text-white/50 text-center">bg-[#2a2a2a] text-white/90</p>
                 </div>
 
                 {/* Connector Line States */}
                 <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/[0.08] space-y-4">
-                  <div className="text-xs font-mono text-white/50">
+                  <div className="text-xs font-sans text-white/50">
                     <p className="text-white font-medium">4. Connecting Line</p>
                     <p className="text-[10px] text-white/30">Линия между шагами</p>
                   </div>
                   <div className="flex flex-col items-center justify-center gap-4 py-4">
                     <div className="w-full flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-white/40">Incomplete:</span>
+                      <span className="text-[10px] font-sans text-white/40">Incomplete:</span>
                       <div className="flex-1 h-[1px] bg-white/10" />
                     </div>
                     <div className="w-full flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-white/40">Completed:</span>
+                      <span className="text-[10px] font-sans text-white/40">Completed:</span>
                       <div className="flex-1 h-[1px] bg-white/45" />
                     </div>
                   </div>
-                  <p className="text-[10px] font-mono text-white/40 text-center">h-[1px] bg-white/10 vs bg-white/45</p>
+                  <p className="text-[10px] font-sans text-white/40 text-center">h-[1px] bg-white/10 vs bg-white/45</p>
                 </div>
 
               </div>
@@ -629,7 +629,7 @@ export default function UIKit() {
                       <p className="text-[10px] text-white/40">Белый круг w-[32px] h-[32px]</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-white/40">bg-white</span>
+                  <span className="text-[10px] font-sans text-white/40">bg-white</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10">
@@ -642,7 +642,7 @@ export default function UIKit() {
                       <p className="text-[10px] text-white/40">Оранжевый оттенок + оранжевый glow</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-[#ff6900]">#ff6900</span>
+                  <span className="text-[10px] font-sans text-[#ff6900]">#ff6900</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10">
@@ -655,7 +655,7 @@ export default function UIKit() {
                       <p className="text-[10px] text-white/40">Контрол на месте, иконка +45°, плашка слева</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-[#ff6900]">rotate-45</span>
+                  <span className="text-[10px] font-sans text-[#ff6900]">rotate-45</span>
                 </div>
               </div>
             </div>
@@ -700,7 +700,7 @@ export default function UIKit() {
                 </div>
               </div>
 
-              <span className="text-[10px] text-white/30 font-mono text-center">
+              <span className="text-[10px] text-white/30 font-sans text-center">
                 32x32px Fixed Anchor Control
               </span>
             </div>
@@ -731,42 +731,37 @@ export default function UIKit() {
 
           {/* All 7 Font Families Chips */}
           <div className="p-5 rounded-2xl bg-[#0a0a0c] border border-white/[0.10] space-y-3">
-            <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#ff6900] block">
+            <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-[#ff6900] block">
               7 ACTIVE FONT FAMILIES IN DESIGN SYSTEM
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="text-[10px] font-mono text-[#ff6900] block">DISPLAY & HEADINGS</span>
+                <span className="text-[10px] font-sans text-[#ff6900] block">DISPLAY & HEADINGS</span>
                 <p className="text-base font-bold font-dm-sans text-white">DM Sans</p>
                 <p className="text-[11px] text-white/40">H0–H4, stats, card titles</p>
               </div>
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="text-[10px] font-mono text-[#ff6900] block">INTERFACE & BODY</span>
+                <span className="text-[10px] font-sans text-[#ff6900] block">INTERFACE & BODY</span>
                 <p className="text-base font-medium font-inter text-white">Inter</p>
                 <p className="text-[11px] text-white/40">Subtitles, paragraphs, inputs, CTAs</p>
               </div>
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="text-[10px] font-mono text-[#ff6900] block">EDITORIAL ACCENT</span>
+                <span className="text-[10px] font-sans text-[#ff6900] block">EDITORIAL ACCENT</span>
                 <p className="text-base font-light italic font-serif text-[#ff6900]">Playfair Display</p>
                 <p className="text-[11px] text-white/40">Hero "experiences", serif accents</p>
               </div>
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="text-[10px] font-mono text-[#ff6900] block">EDITORIAL QUOTES</span>
+                <span className="text-[10px] font-sans text-[#ff6900] block">EDITORIAL QUOTES</span>
                 <p className="text-base font-light italic font-hanken text-white">Hanken Grotesk</p>
                 <p className="text-[11px] text-white/40">Testimonials, recommendations</p>
               </div>
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="text-[10px] font-mono text-[#ff6900] block">TECHNICAL SPECS</span>
-                <p className="text-sm font-normal font-space-mono text-white">Space Mono</p>
-                <p className="text-[11px] text-white/40">Step counters 01/05, time, specs</p>
-              </div>
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="text-[10px] font-mono text-[#ff6900] block">TECH BADGES</span>
+                <span className="text-[10px] font-sans text-[#ff6900] block">TECH BADGES</span>
                 <p className="text-sm font-medium font-space-grotesk text-white">Space Grotesk</p>
                 <p className="text-[11px] text-white/40">Digital metrics, feature chips</p>
               </div>
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 sm:col-span-2">
-                <span className="text-[10px] font-mono text-[#ff6900] block">HEAVY DISPLAY NUMERALS</span>
+              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <span className="text-[10px] font-sans text-[#ff6900] block">HEAVY DISPLAY NUMERALS</span>
                 <p className="text-sm font-extrabold font-archivo text-white">Archivo (700-900)</p>
                 <p className="text-[11px] text-white/40">Industrial stats, dense high-impact metrics</p>
               </div>
@@ -777,7 +772,7 @@ export default function UIKit() {
           <div className="p-8 md:p-10 rounded-2xl bg-[#0a0a0c] border border-white/[0.12] space-y-10">
             {/* H0 Display Heading */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-mono text-white/40">
+              <div className="flex justify-between items-center text-xs font-sans text-white/40">
                 <span className="text-[#ff6900] uppercase font-bold">H0 Display — DM Sans + Playfair</span>
                 <span>88px / 80px (Mobile: 44px / 44px) — ExtraBold</span>
               </div>
@@ -790,7 +785,7 @@ export default function UIKit() {
 
             {/* H1 Heading */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-mono text-white/40">
+              <div className="flex justify-between items-center text-xs font-sans text-white/40">
                 <span className="text-[#ff6900] uppercase font-bold">H1 Page Heading — DM Sans</span>
                 <span>72px / 72px (Mobile: 44px / 44px) — ExtraBold</span>
               </div>
@@ -803,7 +798,7 @@ export default function UIKit() {
 
             {/* H2 Heading */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-mono text-white/40">
+              <div className="flex justify-between items-center text-xs font-sans text-white/40">
                 <span className="text-[#ff6900] uppercase font-bold">H2 Section Heading — DM Sans</span>
                 <span>56px / 56px (Mobile: 36px / 40px) — ExtraBold</span>
               </div>
@@ -816,7 +811,7 @@ export default function UIKit() {
 
             {/* H3 Card Heading */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-mono text-white/40">
+              <div className="flex justify-between items-center text-xs font-sans text-white/40">
                 <span className="text-[#ff6900] uppercase font-bold">H3 Card & Form Question — DM Sans</span>
                 <span>32px / 38px (Mobile: 24px / 32px) — Bold</span>
               </div>
@@ -829,7 +824,7 @@ export default function UIKit() {
 
             {/* H4 Subsection / FAQ Heading */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-mono text-white/40">
+              <div className="flex justify-between items-center text-xs font-sans text-white/40">
                 <span className="text-[#ff6900] uppercase font-bold">H4 Accordion / Subsection — DM Sans</span>
                 <span>20px / 28px (Mobile: 18px / 22px) — SemiBold</span>
               </div>
@@ -842,7 +837,7 @@ export default function UIKit() {
 
             {/* Subtitle / Main Description */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-mono text-white/40">
+              <div className="flex justify-between items-center text-xs font-sans text-white/40">
                 <span className="text-[#ff6900] uppercase font-bold">Hero Subtitle & Case Description — Inter</span>
                 <span>20px / 28px — Light</span>
               </div>
@@ -855,7 +850,7 @@ export default function UIKit() {
 
             {/* Quote / Testimonial (Hanken Grotesk) */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-mono text-white/40">
+              <div className="flex justify-between items-center text-xs font-sans text-white/40">
                 <span className="text-[#ff6900] uppercase font-bold">Quote & Testimonial — Hanken Grotesk</span>
                 <span>20px / 28px (Mobile: 18px / 26px) — Italic Light</span>
               </div>
@@ -866,24 +861,18 @@ export default function UIKit() {
 
             <div className="h-[1px] bg-white/[0.10]" />
 
-            {/* Bottom Row (Eyebrow, Body, Mono Spec) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+            {/* Bottom Row (Eyebrow, Body) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono text-white/40 uppercase">EYEBROW / INTER 11</span>
+                <span className="text-[10px] font-sans text-white/40 uppercase">EYEBROW / INTER 11</span>
                 <span className="text-[11px] leading-[15px] font-light tracking-[0.14em] uppercase text-[#ff6900] block">
                   GET IN TOUCH
                 </span>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-mono text-white/40 uppercase">BODY / INTER 15</span>
+                <span className="text-[10px] font-sans text-white/40 uppercase">BODY / INTER 15</span>
                 <p className="text-[15px] leading-[24px] text-white/80 font-light font-inter">
                   Interface copy is calm, direct and built for long-form clarity across dark surfaces.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-[10px] font-mono text-white/40 uppercase">MONO SPEC / SPACE MONO 11</span>
-                <p className="font-space-mono text-[11px] leading-[16px] text-white/70 uppercase tracking-[0.14em]">
-                  HEIGHT 52 · RADIUS 16 · GAP 08
                 </p>
               </div>
             </div>
@@ -905,7 +894,7 @@ export default function UIKit() {
               </p>
             </div>
             {copiedToken && (
-              <span className="text-xs font-mono text-[#ff6900] bg-[#ff6900]/10 border border-[#ff6900]/30 px-3 py-1.5 rounded-full animate-pulse self-start sm:self-auto">
+              <span className="text-xs font-sans text-[#ff6900] bg-[#ff6900]/10 border border-[#ff6900]/30 px-3 py-1.5 rounded-full animate-pulse self-start sm:self-auto">
                 ✓ Copied: {copiedToken}
               </span>
             )}
@@ -918,7 +907,7 @@ export default function UIKit() {
                 <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                 1. Dark Surfaces & Canvas Grayscale (Тёмные поверхности и подложки)
               </h3>
-              <span className="text-xs font-mono text-white/40">Z-Index Elevation & Contrast</span>
+              <span className="text-xs font-sans text-white/40">Z-Index Elevation & Contrast</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -945,7 +934,7 @@ export default function UIKit() {
                   />
                   <div className="space-y-0.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-white group-hover:text-[#ff6900] transition-colors">{c.hex}</span>
+                      <span className="text-xs font-sans font-bold text-white group-hover:text-[#ff6900] transition-colors">{c.hex}</span>
                       <Copy size={11} className="text-white/30 group-hover:text-[#ff6900] opacity-0 group-hover:opacity-100 transition-all" />
                     </div>
                     <p className="text-[11px] font-medium text-white/90 truncate">{c.name}</p>
@@ -964,7 +953,7 @@ export default function UIKit() {
                 <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                 2. Text Hierarchy & Typography Grays (Градации серого для текста)
               </h3>
-              <span className="text-xs font-mono text-white/40">WCAG AA Contrast Compliant</span>
+              <span className="text-xs font-sans text-white/40">WCAG AA Contrast Compliant</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -993,11 +982,11 @@ export default function UIKit() {
                   </div>
                   <div className="space-y-0.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-white group-hover:text-[#ff6900] transition-colors">{c.hex}</span>
+                      <span className="text-xs font-sans font-bold text-white group-hover:text-[#ff6900] transition-colors">{c.hex}</span>
                       <Copy size={11} className="text-white/30 group-hover:text-[#ff6900] opacity-0 group-hover:opacity-100 transition-all" />
                     </div>
                     <p className="text-[11px] font-medium text-white/90 truncate">{c.name}</p>
-                    <span className="text-[10px] font-mono text-[#ff6900]/80 block">{c.token}</span>
+                    <span className="text-[10px] font-sans text-[#ff6900]/80 block">{c.token}</span>
                   </div>
                 </button>
               ))}
@@ -1012,7 +1001,7 @@ export default function UIKit() {
                 <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                 3. Glass Borders, Dividers & Overlays (Прозрачности и обводки)
               </h3>
-              <span className="text-xs font-mono text-white/40">Alpha Transparency System</span>
+              <span className="text-xs font-sans text-white/40">Alpha Transparency System</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
@@ -1030,13 +1019,13 @@ export default function UIKit() {
                   className="p-3.5 rounded-xl bg-[#0a0a0a] border border-white/10 hover:border-[#ff6900]/50 flex flex-col gap-2.5 text-left transition-all group cursor-pointer"
                 >
                   <div 
-                    className="w-full h-12 rounded-lg border border-white/20 flex items-center justify-center text-[10px] font-mono text-white/70" 
+                    className="w-full h-12 rounded-lg border border-white/20 flex items-center justify-center text-[10px] font-sans text-white/70" 
                     style={{ backgroundColor: c.rgba }} 
                   >
                     {c.token}
                   </div>
                   <div className="space-y-0.5">
-                    <span className="text-xs font-mono font-bold text-white group-hover:text-[#ff6900] transition-colors">{c.token}</span>
+                    <span className="text-xs font-sans font-bold text-white group-hover:text-[#ff6900] transition-colors">{c.token}</span>
                     <p className="text-[11px] font-medium text-white/90 truncate">{c.name}</p>
                     <p className="text-[10px] text-white/40">{c.desc}</p>
                   </div>
@@ -1053,7 +1042,7 @@ export default function UIKit() {
                 <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                 4. Primary & Secondary Accents (Оранжевая и синяя палитры)
               </h3>
-              <span className="text-xs font-mono text-white/40">Brand Accent Matrix</span>
+              <span className="text-xs font-sans text-white/40">Brand Accent Matrix</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
@@ -1075,9 +1064,9 @@ export default function UIKit() {
                     style={{ backgroundColor: c.hex }} 
                   />
                   <div className="space-y-0.5">
-                    <span className="text-xs font-mono font-bold text-white group-hover:text-white transition-colors">{c.hex}</span>
+                    <span className="text-xs font-sans font-bold text-white group-hover:text-white transition-colors">{c.hex}</span>
                     <p className="text-[11px] font-medium text-white/90 truncate">{c.name}</p>
-                    <span className="text-[10px] font-mono text-white/50 block">{c.tag}</span>
+                    <span className="text-[10px] font-sans text-white/50 block">{c.tag}</span>
                   </div>
                 </button>
               ))}
@@ -1092,7 +1081,7 @@ export default function UIKit() {
                 <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
                 5. Functional Status & Conic Angle Gradient
               </h3>
-              <span className="text-xs font-mono text-white/40">Feedback & System Gradients</span>
+              <span className="text-xs font-sans text-white/40">Feedback & System Gradients</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1102,7 +1091,7 @@ export default function UIKit() {
                   ✓
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-bold text-emerald-400">#34d399 / emerald-400</span>
+                  <span className="text-xs font-sans font-bold text-emerald-400">#34d399 / emerald-400</span>
                   <p className="text-xs font-medium text-white">Success / Valid State</p>
                   <p className="text-[10px] text-white/40">Подтверждение отправки и валидные поля</p>
                 </div>
@@ -1114,7 +1103,7 @@ export default function UIKit() {
                   ✕
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-bold text-rose-400">#f43f5e / rose-500</span>
+                  <span className="text-xs font-sans font-bold text-rose-400">#f43f5e / rose-500</span>
                   <p className="text-xs font-medium text-white">Error / Invalid State</p>
                   <p className="text-[10px] text-white/40">Ошибки валидации email и формы</p>
                 </div>
@@ -1127,7 +1116,7 @@ export default function UIKit() {
                   style={{ background: 'conic-gradient(from 0deg, #ff6900 0deg, #ff9e42 60deg, #155dfc 180deg, #155dfc 240deg, #ff6900 360deg)' }} 
                 />
                 <div className="overflow-hidden">
-                  <span className="text-xs font-mono font-bold text-[#ff6900]">Brand Conic Gradient</span>
+                  <span className="text-xs font-sans font-bold text-[#ff6900]">Brand Conic Gradient</span>
                   <p className="text-xs font-medium text-white">360° Rotating Border Glow</p>
                   <p className="text-[10px] text-white/40 truncate">#ff6900 → #ff9e42 → #155dfc</p>
                 </div>

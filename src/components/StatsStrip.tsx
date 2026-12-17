@@ -122,7 +122,7 @@ function StatCard({ stat }: { stat: typeof STATS[number]; key?: React.Key }) {
             contentVisibility: 'auto'
           } as any}
         />
-        <div className="relative z-10 text-[#ff6900] font-space-mono font-medium text-[44px] tracking-[-1px] leading-none mb-1 md:mb-0 relative top-[2px]">
+        <div className="relative z-10 text-[#ff6900] font-dm-sans tabular-nums font-medium text-[44px] tracking-[-1px] leading-none mb-1 md:mb-0 relative top-[2px]">
           <AnimatedCounter value={stat.value} />
         </div>
         

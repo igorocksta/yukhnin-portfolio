@@ -176,10 +176,17 @@ export default function Hero() {
 
   return (
     <section className="relative w-full min-h-[100svh] flex flex-col justify-end pt-28 sm:pt-28 md:pt-32 pb-8 md:pb-12 lg:pb-16 mb-0">
+      {/* Wandering & morphing orange ambient background gradient */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0 hero-orange-ambient-layer">
+        <div className="hero-orange-orb-primary" />
+        <div className="hero-orange-orb-secondary" />
+        <div className="hero-orange-grain" />
+      </div>
+
       {/* Background glow */}
       <div className="absolute top-1/2 -right-24 w-64 h-64 bg-blue-600/25 blur-[100px] rounded-full pointer-events-none lg:hidden transform-gpu will-change-transform" />
 
-      <div className="container-custom relative w-full">
+      <div className="container-custom relative z-10 w-full">
         <div className="flex flex-col relative z-10 w-full">
           <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-12 items-end w-full">
             <motion.div

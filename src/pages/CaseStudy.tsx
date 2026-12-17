@@ -655,15 +655,30 @@ export default function CaseStudy() {
   const [dragOffset, setDragOffset] = useState(0);
   const [hasDragged, setHasDragged] = useState(false);
 
-  const vaniTestimonial = TESTIMONIALS.find((t) => t.id === '9' || t.name.includes('Vani'));
   const margaritaTestimonial = TESTIMONIALS.find((t) => t.id === '1' || t.name.includes('Margarita'));
 
   const isErwinCase = id === 'erwin' || project?.title.toLowerCase().includes('erwin');
 
+  const erwinStakeholderSignOff = {
+    id: 'erwin-stakeholder-signoff',
+    name: 'Stakeholder sign-off',
+    position: '',
+    avatar: '',
+    logo: '/quest logo 1.svg?v=2',
+    logoAlt: 'Quest Software',
+    fontName: 'Hanken Grotesk',
+    fontCategory: 'Precision Modern Tech Neo-Grotesque',
+    fontFamily: "'Hanken Grotesk', sans-serif",
+    fontSizeStyle: 'text-[18px] sm:text-[19px] lg:text-[20px] leading-[26px] lg:leading-[28px] italic font-light tracking-normal',
+    content: [
+      "Quest's Senior Director, Enterprise AI Strategy, approved the new icon set and wireframes as the direction for the redesign. The work behind it: ~176 legacy windows broken into reusable blocks, 220+ accessible components reworked with a second designer, and simplified query-building and lineage flows. Users of the updated flows reported 20–30% faster task completion."
+    ],
+  };
+
   const activeTestimonials = project?.testimonialIds && project.testimonialIds.length > 0
     ? (project.testimonialIds.map((tId) => TESTIMONIALS.find((t) => t.id === tId)).filter(Boolean) as typeof TESTIMONIALS)
-    : (isErwinCase && vaniTestimonial && margaritaTestimonial
-      ? [vaniTestimonial, margaritaTestimonial]
+    : (isErwinCase && margaritaTestimonial
+      ? [erwinStakeholderSignOff, margaritaTestimonial]
       : TESTIMONIALS);
 
   const currentTestimonial = activeTestimonials[testimonialIdx] || activeTestimonials[0];
@@ -931,7 +946,7 @@ export default function CaseStudy() {
   const rawResults = project.resultsItems || [
     {
       num: "One",
-      badge: "30 — 40%",
+      badge: "20 — 30%",
       tag: "Velocity",
       text: "Faster design-to-development time — modular component library reduced implementation time for new features across teams.",
       mobileText: "Faster design-to-dev time — modular components cut implementation time for new features across teams."
@@ -961,8 +976,8 @@ export default function CaseStudy() {
       num: "Five",
       badge: "Built to Scale",
       tag: "Templates",
-      text: "The construction kit model let engineering ship new screens independently — no design handoff required for every sprint cycle.",
-      mobileText: "Construction kits let engineering ship new screens independently — no design handoff needed for every sprint."
+      text: "~176 legacy windows — reusable blocks developers assemble without waiting on design.",
+      mobileText: "~176 legacy windows — reusable blocks developers assemble without waiting on design."
     }
   ];
 
@@ -974,6 +989,7 @@ export default function CaseStudy() {
     if (str.includes('brand') || str.includes('identity') || str.includes('palette') || str.includes('visual')) return Palette;
     if (str.includes('modular') || str.includes('scale') || str.includes('template') || str.includes('architect')) return LayoutTemplate;
     if (str.includes('compliance') || str.includes('access') || str.includes('shield')) return ShieldCheck;
+    if (str.includes('ai ') || str.includes('aice') || str.includes('chatbot') || str.includes('coach')) return Sparkles;
     const icons = [Palette, Layers, ShieldCheck, Sparkle, LayoutTemplate];
     return icons[idx % icons.length];
   };
@@ -1746,7 +1762,7 @@ export default function CaseStudy() {
                         className="ml-3 sm:ml-4 w-[260px] sm:w-[320px] md:w-[380px] lg:w-[420px] max-w-[calc(100vw-140px)] bg-black/80 backdrop-blur-md border border-white/10 rounded-2xl p-4 md:p-5 text-white shadow-xl"
                       >
                         <p className="text-[13px] md:text-[14px] lg:text-[15px] leading-[19px] md:leading-[21px] lg:leading-[22px] text-white/90 font-light text-left text-pretty">
-                          <strong className="font-medium text-white">Growth in new B2B clients</strong> — A major redesign of the legacy system made the product intuitive and attractive to the modern business market.
+                          <strong className="font-medium text-white">Approved by leadership</strong> — Quest's Senior Director, Enterprise AI Strategy, approved the new icon set and wireframes.
                         </p>
                       </motion.div>
                     )}
@@ -1925,8 +1941,8 @@ export default function CaseStudy() {
               }
             ] : [
               {
-                title: "Growth in new B2B clients",
-                desc: "A major redesign of the legacy system made the product intuitive and attractive to the modern business market."
+                title: "Approved by leadership",
+                desc: "Quest's Senior Director, Enterprise AI Strategy, approved the new icon set and wireframes."
               },
               {
                 title: "Less Time Lost to UI",
@@ -2125,7 +2141,7 @@ export default function CaseStudy() {
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-8 h-8 text-white/20 group-hover/card:text-white/40 transition-all duration-500 mb-2">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
-                    <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-mono tracking-wider uppercase">placeholder: dark theme</span>
+                    <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-sans tracking-wider uppercase">placeholder: dark theme</span>
                   </HoverBadgeCard>
                 ) : (
                   <div
@@ -2170,7 +2186,7 @@ export default function CaseStudy() {
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-8 h-8 text-white/20 group-hover/card:text-white/40 transition-all duration-500 mb-2">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                       </svg>
-                      <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-mono tracking-wider uppercase">placeholder: light theme</span>
+                      <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-sans tracking-wider uppercase">placeholder: light theme</span>
                     </>
                   )}
                 </HoverBadgeCard>
@@ -2349,7 +2365,7 @@ export default function CaseStudy() {
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-8 h-8 text-white/20 group-hover/card:text-white/40 transition-all duration-500 mb-2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                   </svg>
-                  <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-mono tracking-wider uppercase">placeholder: dark theme</span>
+                  <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-sans tracking-wider uppercase">placeholder: dark theme</span>
                   <img 
                     src="/dark teme.png" 
                     alt="Dark theme preview" 
@@ -2370,7 +2386,7 @@ export default function CaseStudy() {
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-8 h-8 text-white/20 group-hover/card:text-white/40 transition-all duration-500 mb-2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                   </svg>
-                  <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-mono tracking-wider uppercase">placeholder: light theme</span>
+                  <span className="text-xs text-white/30 group-hover/card:text-white/50 transition-colors duration-500 font-sans tracking-wider uppercase">placeholder: light theme</span>
                   <img 
                     src="/white teme.png" 
                     alt="Light theme preview" 
@@ -2406,7 +2422,7 @@ export default function CaseStudy() {
               {/* Right Column: Key Details */}
               <div className="lg:col-span-8 lg:col-start-5 xl:col-span-8 xl:col-start-5 xl:max-w-[896px] w-full">
                 <p className="text-[18px] sm:text-[20px] leading-[26px] sm:leading-[28px] text-white/60 font-light">
-                  {project.contributionIntro || "I owned the design end-to-end — from system architecture to component delivery. No existing design system, no established patterns, no handoff process. I built the foundation from scratch while shipping features in parallel with engineering."}
+                  {project.contributionIntro || "I led the UI redesign end-to-end — transforming a legacy desktop interface into a unified, scalable design system. Working within the existing product architecture and engineering workflows, I standardized patterns, components, and handoff guidelines while shipping updates in parallel with the team."}
                 </p>
               </div>
 
@@ -2436,7 +2452,7 @@ export default function CaseStudy() {
                     if (t.includes('flow') || t.includes('ux') || t.includes('logic')) return Workflow;
                     if (t.includes('dashboard') || t.includes('data') || t.includes('radar') || t.includes('template')) return Gauge;
                     if (t.includes('onboard') || t.includes('access') || t.includes('simplif') || t.includes('speed')) return Zap;
-                    if (t.includes('component') || t.includes('library')) return Layers;
+                    if (t.includes('component') || t.includes('library') || t.includes('system')) return Layers;
                     const icons = [Palette, Layers, LayoutTemplate, ShieldCheck];
                     return icons[idx % icons.length];
                   };
@@ -2807,10 +2823,10 @@ export default function CaseStudy() {
                                 </div>
 
                                 {/* Outer frame coordinates/markings */}
-                                <div className="absolute top-3 left-3 text-[9px] font-mono text-white/30 tracking-wider z-10 pointer-events-none">
+                                <div className="absolute top-3 left-3 text-[9px] font-sans text-white/30 tracking-wider z-10 pointer-events-none">
                                   {`SYS_REF: 0${realIdx + 1}`}
                                 </div>
-                                <div className="absolute bottom-3 right-3 text-[9px] font-mono text-white/30 z-10 pointer-events-none">
+                                <div className="absolute bottom-3 right-3 text-[9px] font-sans text-white/30 z-10 pointer-events-none">
                                   {isLargeScreen ? 'W_816PX // H_568PX' : 'W_92% // H_GOLDEN'}
                                 </div>
 
@@ -2826,7 +2842,7 @@ export default function CaseStudy() {
                                   }`}>
                                     <Icon size={24} strokeWidth={1.5} />
                                   </div>
-                                  <span className={`text-[11px] font-mono tracking-widest uppercase transition-colors duration-500 ${
+                                  <span className={`text-[11px] font-sans tracking-widest uppercase transition-colors duration-500 ${
                                     isActive ? 'text-white/70' : 'text-white/40'
                                   }`}>
                                     {item.tag} Visual Placeholder
@@ -3110,20 +3126,37 @@ export default function CaseStudy() {
                           {currentTestimonial.name}
                         </h2>
 
-                        <div className="flex items-center gap-4 mt-1 sm:mt-2">
-                          <img 
-                            src={currentTestimonial.avatar} 
-                            alt={currentTestimonial.name}
-                            className="w-[56px] h-[56px] sm:w-[72px] sm:h-[72px] rounded-full object-cover flex-shrink-0 bg-white/10"
-                            referrerPolicy="no-referrer"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentTestimonial.name)}&background=ffffff&color=ea580c`;
-                            }}
-                          />
-                          <p className="text-[14px] sm:text-[15px] text-white/60 leading-[19px] sm:leading-[22px] font-light max-w-[280px] sm:max-w-[320px] line-clamp-3">
-                            {currentTestimonial.position}
-                          </p>
-                        </div>
+                        {'logo' in currentTestimonial && currentTestimonial.logo && (
+                          <div className="mt-2 sm:mt-3 flex items-center">
+                            <img
+                              src={currentTestimonial.logo}
+                              alt={('logoAlt' in currentTestimonial && currentTestimonial.logoAlt) || currentTestimonial.name}
+                              className="h-[22px] sm:h-[26px] w-auto brightness-0 invert opacity-75"
+                              referrerPolicy="no-referrer"
+                            />
+                          </div>
+                        )}
+
+                        {(currentTestimonial.avatar || currentTestimonial.position) && (
+                          <div className="flex items-center gap-4 mt-1 sm:mt-2">
+                            {currentTestimonial.avatar && (
+                              <img 
+                                src={currentTestimonial.avatar} 
+                                alt={currentTestimonial.name}
+                                className="w-[56px] h-[56px] sm:w-[72px] sm:h-[72px] rounded-full object-cover flex-shrink-0 bg-white/10"
+                                referrerPolicy="no-referrer"
+                                onError={(e) => {
+                                  (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentTestimonial.name)}&background=ffffff&color=ea580c`;
+                                }}
+                              />
+                            )}
+                            {currentTestimonial.position && (
+                              <p className="text-[14px] sm:text-[15px] text-white/60 leading-[19px] sm:leading-[22px] font-light max-w-[280px] sm:max-w-[320px] line-clamp-3">
+                                {currentTestimonial.position}
+                              </p>
+                            )}
+                          </div>
+                        )}
                       </motion.div>
                     </AnimatePresence>
                   </div>

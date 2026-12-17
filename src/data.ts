@@ -83,15 +83,15 @@ export const ALL_PROJECTS: Project[] = [
     title: 'Erwin Data Modeler',
     company: '',
     role: 'Lead Product Designer',
-    description: 'Modernized a 30-year-old enterprise platform with a 220+ component design system, cutting design-to-development time by 30–40%.',
-    mobileDescription: '220+ components. 30–40% faster delivery.',
+    description: 'Modernized a 30-year-old enterprise platform with a 220+ component design system, cutting design-to-development time by 20–30%.',
+    mobileDescription: '220+ components. 20–30% faster delivery.',
     image: '/Scene 8-card.webp',
     cardImage: '/Scene 8-card.webp',
     bannerImage: '/Erwin/Pics/laptop static.webp',
     tags: ['Enterprise SaaS', 'Data Management', 'Design Systems'],
     year: '2025-2026',
     readingTime: '6 min',
-    subtitle: 'Senior designer, from legacy UI to a 220+ component design system — cutting delivery time by 30–40%',
+    subtitle: 'Senior designer, from legacy UI to a 220+ component design system — cutting delivery time by 20–30%',
     client: 'Quest Software',
     designer: 'Igor Yukhnin',
     duration: '7 months',
@@ -101,19 +101,19 @@ export const ALL_PROJECTS: Project[] = [
     websiteLabel: 'quest.com/erwin',
     aboutParagraphs: [
       'Erwin Data Modeler by Quest Software — 30+ year-old enterprise platform used by data architects at Fortune 500 companies to design, document, and govern complex data structures with thousands of entities, relationships, and metadata layers.',
-      'The goal: Modernize the visual language and interaction patterns — without breaking 30 years of expert workflows — no full redesign, system-first, layer by layer.',
+      'The goal: Redesign and modernize the visual language and interaction patterns — without breaking 30 years of expert workflows — system-first, layer by layer.',
       'Users: data architects and engineers managing logical/physical models, metadata governance, and integrations with modern data platforms.'
     ],
     stats: [
       { value: '20–30%', label: 'Faster task completion.' },
-      { value: '220+', label: 'Scalable UI components built from scratch.' },
+      { value: '220+', label: 'Scalable UI components redesigned and unified.' },
       { value: '6', label: 'Surface types unified across the product.' }
     ],
     challengeText: "Erwin Data Modeler had been the backbone of Fortune 500 data teams for over 30 years — but the interface had never kept pace with the product. Decades of accumulated UI debt had left expert users slowed down not by their data, but by the tool itself.",
     resultsItems: [
       {
         num: "One",
-        badge: "30 — 40%",
+        badge: "20 — 30%",
         tag: "Velocity",
         text: "Faster design-to-development time — modular component library reduced implementation time for new features across teams.",
         mobileText: "Faster design-to-dev time — modular components cut implementation time for new features across teams.",
@@ -147,17 +147,17 @@ export const ALL_PROJECTS: Project[] = [
         num: "Five",
         badge: "Built to Scale",
         tag: "Templates",
-        text: "The construction kit model let engineering ship new screens independently — no design handoff required for every sprint cycle.",
-        mobileText: "Construction kits let engineering ship new screens independently — no design handoff needed for every sprint.",
+        text: "~176 legacy windows — reusable blocks developers assemble without waiting on design.",
+        mobileText: "~176 legacy windows — reusable blocks developers assemble without waiting on design.",
         image: "/Erwin/Slider/Erwin/Built%20to%20Scale.png"
       }
     ],
-    solutionText: "Modernizing a platform this complex required more than redesigning screens — it required building a scalable system from the ground up. With no existing design foundation and 30 years of fragmented UI to untangle, the only viable path was system-first: establish the rules before touching a single screen.",
+    solutionText: "Modernizing a platform this complex required a systematic redesign — unifying 30 years of fragmented UI into one scalable design system. Rather than starting over or disrupting expert workflows, we took a system-first redesign approach: establish shared rules before updating individual views.",
     solutionCards: [
       {
         title: "System Before Screens",
         subtitle: "SCALABLE",
-        text: "Established the design system first — tokens, components, patterns — before touching a single screen, preventing redesign churn and giving developers a reliable foundation from day one."
+        text: "Standardized the design system first — tokens, components, and patterns — before updating individual screens, preventing redesign churn and giving developers a reliable baseline."
       },
       {
         title: "Construction Kit Approach",
@@ -177,7 +177,7 @@ export const ALL_PROJECTS: Project[] = [
     ],
     contributionLabel: "MY CONTRIBUTION",
     contributionTitle: "What I Actually Did",
-    contributionIntro: "I owned the design end-to-end — from system architecture to component delivery. No existing design system, no established patterns, no handoff process. I built the foundation from scratch while shipping features in parallel with engineering.",
+    contributionIntro: "I led the UI redesign end-to-end — transforming a legacy desktop interface into a unified, scalable design system. Working within the existing product architecture and engineering workflows, I standardized patterns, components, and handoff guidelines while shipping updates in parallel with the team.",
     contributionCards: [
       {
         title: "Design Tokens",
@@ -211,12 +211,12 @@ export const ALL_PROJECTS: Project[] = [
     readingTime: '5 min',
     client: 'Ainstein',
     designer: 'Igor Yukhnin',
-    duration: '6 months',
+    duration: '7 months',
     scope: 'iOS · Android · Apple Watch',
     engagement: 'Freelance',
     website: 'https://tagsports.ai/',
     aboutParagraphs: [
-      'TAG One is a compact radar sensor that tracks athlete performance in real time, measuring speed, distance, and trajectory. While the hardware team tested an early prototype, the software didn’t exist at all. Athletes had no way to connect to it, view their data, or share results. I designed the entire mobile experience from scratch, covering logic, flows, visual system, and brand, for iOS, Android, and Apple Watch.',
+      'TAG One is a compact radar sensor that tracks athlete performance in real time, measuring speed, distance, and trajectory. While the hardware team tested an early prototype, the software didn’t exist at all. Athletes had no way to connect to it, view their data, or share results. I designed the entire mobile experience from scratch, covering logic, flows, visual system, and brand, for iOS, Android, and Apple Watch. The app pairs the radar with real-time tracking and AI coaching for baseball, softball and golf.',
       'The goal: Turn a radar sensor into a training platform athletes would actually want to use — designing the app’s logic, flows, visual system, and brand identity from zero, with no existing reference product to build on.',
       'Users: Athletes and coaches who need instant, readable performance feedback during outdoor training sessions — often in motion, in bright daylight, and between reps.'
     ],
@@ -273,7 +273,7 @@ export const ALL_PROJECTS: Project[] = [
     ],
     contributionLabel: "MY CONTRIBUTION",
     contributionTitle: "What I Actually Did",
-    contributionIntro: "I owned the design end-to-end, from brand identity to final UI. No existing app, no design system, no reference product. I built the experience from scratch while working directly with founders, a product manager, and developers.",
+    contributionIntro: "I owned the design end-to-end, from brand identity to final UI. No existing app, no design system, no reference product. I built the experience from scratch in a cross-functional team of 5, aligning the MVP roadmap with the PM and founders against hardware constraints. The app shipped on schedule.",
     contributionCards: [
       {
         title: "Brand Identity",
@@ -290,6 +290,10 @@ export const ALL_PROJECTS: Project[] = [
       {
         title: "Simplified Onboarding",
         desc: "Replaced a complex onboarding with a fast-track flow for athletes, recreating device visuals with AI tools from technical specs before photos existed."
+      },
+      {
+        title: "Native Design System",
+        desc: "Built the design system on native iOS and Android components, so developers could hand off and ship faster."
       }
     ],
     resultsLabel: "IMPACT",
@@ -330,6 +334,12 @@ export const ALL_PROJECTS: Project[] = [
         tag: "Dashboard",
         text: "The central command hub designed for all ages — intuitive for young athletes to track stats, yet effortless for coaches to manage sessions.",
         image: "/Slider/slider/Tag_slide_5.png"
+      },
+      {
+        num: "Six",
+        badge: "1 AI chatbot for baseball, softball & golf",
+        tag: "AI Coaching",
+        text: "AiCE coaches athletes inside the TAG app, based on their live radar data."
       }
     ],
     learnings: [

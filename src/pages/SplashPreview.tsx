@@ -57,7 +57,7 @@ export default function SplashPreview() {
       
       {/* Background showing website mockup underneath when curtain drops */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 z-0">
-        <p className="text-white/40 font-mono text-xs uppercase tracking-widest mb-4">
+        <p className="text-white/40 font-sans text-xs uppercase tracking-widest mb-4">
           Фон основного сайта
         </p>
         <h2 className="text-xl md:text-2xl font-bold text-white mb-6">
@@ -92,7 +92,7 @@ export default function SplashPreview() {
       <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[110] flex flex-wrap items-center justify-center gap-2 bg-[#080808]/90 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 shadow-2xl max-w-[95vw]">
         <Link
           to="/"
-          className="flex items-center gap-1.5 text-white/60 hover:text-white text-xs font-mono tracking-wider transition-colors pr-3 border-r border-white/10"
+          className="flex items-center gap-1.5 text-white/60 hover:text-white text-xs font-sans tracking-wider transition-colors pr-3 border-r border-white/10"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>НА САЙТ</span>
@@ -100,7 +100,7 @@ export default function SplashPreview() {
 
         <button
           onClick={() => handleRestart(false)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-sans uppercase tracking-wider transition-all cursor-pointer ${
             !isLoop && !isFrozenOrange
               ? 'bg-[#FF6900] text-black font-semibold shadow-sm'
               : 'text-white/70 hover:text-white'
@@ -113,7 +113,7 @@ export default function SplashPreview() {
 
         <button
           onClick={() => handleRestart(true)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-sans uppercase tracking-wider transition-all cursor-pointer ${
             isLoop && !isFrozenOrange
               ? 'bg-[#FF6900] text-black font-semibold shadow-sm'
               : 'text-white/70 hover:text-white'
@@ -125,7 +125,7 @@ export default function SplashPreview() {
 
         <button
           onClick={handleFreezeOrange}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-sans uppercase tracking-wider transition-all cursor-pointer ${
             isFrozenOrange
               ? 'bg-[#FF6900] text-black font-semibold shadow-sm'
               : 'text-white/70 hover:text-white'
@@ -138,7 +138,7 @@ export default function SplashPreview() {
 
         <button
           onClick={() => setIsExportModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider bg-white/10 hover:bg-[#FF6900] hover:text-black text-white transition-all cursor-pointer border border-white/15"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-sans uppercase tracking-wider bg-white/10 hover:bg-[#FF6900] hover:text-black text-white transition-all cursor-pointer border border-white/15"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Исходники 1800×1800</span>
@@ -194,7 +194,7 @@ export default function SplashPreview() {
                 <path d="M10.8948 0C10.3149 0 9.84401 0.468638 9.84375 1.04839V9.84313H1.05105C0.471183 9.84313 0.0002625 10.3118 0 10.8915V12.7294C0.0002625 13.3092 0.471183 13.7804 1.05105 13.7804H9.84375V22.5726C9.84401 23.1524 10.3149 23.6236 10.8948 23.6236H12.7302C13.31 23.6236 13.7812 23.1524 13.7812 22.5726V13.7804H22.5739C23.1538 13.7804 23.625 13.3092 23.625 12.7294V10.8915C23.625 10.3118 23.1538 9.84313 22.5739 9.84313H13.7812V1.04839C13.7812 0.468638 13.31 0 12.7302 0H10.8948Z" />
               </svg>
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-widest text-black/60 bg-white/40 px-3 py-1 rounded-full backdrop-blur-sm">
+            <p className="mt-4 font-sans text-[11px] uppercase tracking-widest text-black/60 bg-white/40 px-3 py-1 rounded-full backdrop-blur-sm">
               Оранжевый Blueprint Фон (Frame_3)
             </p>
           </div>
@@ -204,14 +204,14 @@ export default function SplashPreview() {
             <a
               href="/orange-blueprint-pattern-1800x1800.png"
               download="orange-blueprint-pattern-1800x1800.png"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs font-mono uppercase tracking-wider hover:bg-black/80 transition-all shadow-xl"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs font-sans uppercase tracking-wider hover:bg-black/80 transition-all shadow-xl"
             >
               <Download className="w-4 h-4 text-[#FF6900]" />
               <span>Скачать чистый паттерн (1800×1800 PNG)</span>
             </a>
             <button
               onClick={() => setIsExportModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-xs font-mono uppercase tracking-wider hover:bg-white/90 transition-all shadow-xl"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-xs font-sans uppercase tracking-wider hover:bg-white/90 transition-all shadow-xl"
             >
               <Layers className="w-4 h-4" />
               <span>Все исходники</span>
@@ -242,7 +242,7 @@ export default function SplashPreview() {
             {/* Header */}
             <div className="flex items-start justify-between gap-4 pb-6 border-b border-white/10">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6900]/15 text-[#FF6900] text-[11px] font-mono uppercase tracking-wider mb-2 border border-[#FF6900]/30">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6900]/15 text-[#FF6900] text-[11px] font-sans uppercase tracking-wider mb-2 border border-[#FF6900]/30">
                   <Grid className="w-3.5 h-3.5" />
                   <span>Исходные графические ассеты • 1800 × 1800 px</span>
                 </div>
@@ -274,7 +274,7 @@ export default function SplashPreview() {
                       alt="Чистый оранжевый паттерн blueprint 1800x1800"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-2.5 right-2.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-white/90">
+                    <div className="absolute top-2.5 right-2.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-sans text-white/90">
                       1800 × 1800 PNG
                     </div>
                   </div>
@@ -327,7 +327,7 @@ export default function SplashPreview() {
                       alt="Оранжевый паттерн со значком 1800x1800"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-2.5 right-2.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-white/90">
+                    <div className="absolute top-2.5 right-2.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-sans text-white/90">
                       1800 × 1800 PNG
                     </div>
                   </div>
@@ -393,7 +393,7 @@ export default function SplashPreview() {
                 <a
                   href="/orange-blueprint-pattern.svg"
                   download="orange-blueprint-pattern.svg"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-mono text-white/90 transition-colors"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-sans text-white/90 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Паттерн SVG</span>
@@ -401,7 +401,7 @@ export default function SplashPreview() {
                 <a
                   href="/orange-blueprint-splash.svg"
                   download="orange-blueprint-splash.svg"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-mono text-white/90 transition-colors"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-sans text-white/90 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Логотип SVG</span>

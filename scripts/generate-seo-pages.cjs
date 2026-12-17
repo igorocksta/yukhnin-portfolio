@@ -190,7 +190,7 @@ function buildHomepageContent() {
     'Igor Yukhnin turns data-heavy enterprise and consumer workflows into intuitive interfaces and scalable design systems that speed up engineering delivery.'
   );
   const h2Erwin = clampAnswerParagraph(
-    'For Quest Software’s 30-year-old Erwin Data Modeler, Igor built a 220+ component design system from scratch, cutting design-to-development time by 30–40%.'
+    'For Quest Software’s 30-year-old Erwin Data Modeler, Igor led the UI redesign and unified a 220+ component design system, cutting design-to-development time by 20–30%.'
   );
   const h2Tag = clampAnswerParagraph(
     'For Ainstein’s TAG One sports radar, Igor served as sole product designer from brand identity to shipped iOS, Android, and Apple Watch apps.'
@@ -226,7 +226,7 @@ function buildHomepageContent() {
     <section>
       <h2>What is the Erwin Data Modeler case study?</h2>
       <p>${escapeHtml(h2Erwin)}</p>
-      <p>${escapeHtml(erwin.aboutParagraphs[0])} Over a 7-month engagement with Exadel and Quest Software, Igor defined design tokens, built 220+ reusable UI components across 6 surface types (canvases, dialogs, property panels, tables, toolbars, and admin screens), and embedded WCAG accessibility baselines into every component. <a href="/case-study/erwin">Read the Erwin Data Modeler case study</a>.</p>
+      <p>${escapeHtml(erwin.aboutParagraphs[0])} Over a 7-month engagement with Exadel and Quest Software, Igor redesigned the legacy UI, unified design tokens and 220+ reusable UI components across 6 surface types (canvases, dialogs, property panels, tables, toolbars, and admin screens), and embedded WCAG accessibility baselines into every component. <a href="/case-study/erwin">Read the Erwin Data Modeler case study</a>.</p>
     </section>
 
     <section>
@@ -448,7 +448,7 @@ function buildAboutContent() {
       <h2>Where has Igor Yukhnin worked?</h2>
       <p>${escapeHtml(h2Exp)}</p>
       <ul>
-        <li><strong>EXADEL (2019–2026) — Senior Product Designer:</strong> End-to-end UX strategy and tokenized design systems for Quest Software (Erwin Data Modeler, -30–40% dev time), Syntellis (-50% UI debt), Sun Express (booking time cut from 5.5 to 3 min), Aktana, and Bushnell/RCBS (-40% calculation time).</li>
+        <li><strong>EXADEL (2019–2026) — Senior Product Designer:</strong> End-to-end UX strategy and tokenized design systems for Quest Software (Erwin Data Modeler, -20–30% dev time), Syntellis (-50% UI debt), Sun Express (booking time cut from 5.5 to 3 min), Aktana, and Bushnell/RCBS (-40% calculation time).</li>
         <li><strong>Freelance &amp; Independent Products (2019–Present):</strong> Zero-to-one product design for Ainstein (TAG Sports radar app across iOS, Android, and Apple Watch), Code IT, and Boyko Photography.</li>
         <li><strong>iDEUS (2013–2019) — UI/UX Designer:</strong> Shipped 100+ scalable interfaces across enterprise CRM, MedTech, fintech, and e-commerce.</li>
         <li><strong>CIKLUM / Vicosoftware (2010–2012) — 3D Modeler &amp; Tester:</strong> Architectural 3D virtual construction and BIM coordination.</li>
@@ -470,7 +470,7 @@ After graduating in Architecture in 2010 and working in BIM modeling at Ciklum, 
 ## Experience & Client Impact
 
 ### EXADEL (2019 — 2026) — Senior Product Designer
-- **Quest Software (Erwin Data Modeler)**: Built a 220+ component design system, cutting design-to-development time by 30–40%.
+- **Quest Software (Erwin Data Modeler)**: Redesigned the legacy UI and unified a 220+ component design system, cutting design-to-development time by 20–30%.
 - **Syntellis**: Cross-platform design system cutting front-end implementation time by 35–40% and UI design debt by ~50%.
 - **Sun Express**: Flight booking redesign reducing booking time from 5.5 to 3 minutes and raising task success by ~30%.
 - **Aktana**: Life sciences SaaS & B2B/B2C hospital applications, cutting task completion time by 15%.

@@ -47,7 +47,7 @@ export default class RouteErrorBoundary extends React.Component<
       return (
         <div className="min-h-[75vh] flex items-center justify-center px-4 py-32 text-white">
           <div className="max-w-md w-full rounded-2xl border border-white/[0.10] bg-white/[0.03] p-8 text-center backdrop-blur-lg">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#ff6900] font-mono mb-3">
+            <p className="text-[10px] leading-[15px] font-light uppercase tracking-[0.14em] text-[#ff6900] font-sans mb-3">
               Page Update Available
             </p>
             <h1 className="text-2xl font-dm-sans font-bold tracking-tight text-white mb-3">

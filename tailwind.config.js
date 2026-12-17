@@ -13,7 +13,6 @@ export default {
         playfair: ['Playfair Display', 'serif'],
         hanken: ['Hanken Grotesk', 'sans-serif'],
         quote: ['Hanken Grotesk', 'sans-serif'],
-        'space-mono': ['Space Mono', 'monospace'],
         'space-grotesk': ['Space Grotesk', 'sans-serif'],
         archivo: ['Archivo', 'sans-serif'],
       },

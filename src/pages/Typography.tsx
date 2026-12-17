@@ -110,25 +110,6 @@ const FONT_FAMILIES: FontFamilySpec[] = [
     features: 'Clean geometric proportions, distinctive curved strokes, relaxed rhythm, designed for editorial quote hierarchy.'
   },
   {
-    id: 'space-mono',
-    name: 'Space Mono',
-    category: 'Fixed-Width Engineering Monospace',
-    role: 'Technical Specs, Coordinates & Readouts',
-    weights: '400 (Regular), 700 (Bold), Italics',
-    className: 'font-space-mono',
-    fontFamilyCSS: "'Space Mono', monospace",
-    googleFontsUrl: 'https://fonts.google.com/specimen/Space+Mono',
-    usageDescription: 'Brings precision engineering character to technical data. Used for step indicators (01 / 05), estimated reading times (6 MIN READ), timeline dates (2025–2026), and Figma design token specs.',
-    whereUsed: [
-      'Step Counters & Progress Indicators (01 / 05)',
-      'Estimated Reading Time Badge (6 MIN READ)',
-      'Technical Specs: HEIGHT 52 · RADIUS 16 · GAP 08',
-      'Date Ranges & Metadata Index (2026)'
-    ],
-    sampleText: 'SPEC // 01 / 05 · HEIGHT 52 · RADIUS 16 · GAP 08',
-    features: 'Mathematical monospace rhythm, retro-futuristic mechanical glyphs, unmistakable technical credibility.'
-  },
-  {
     id: 'space-grotesk',
     name: 'Space Grotesk',
     category: 'Proportional Tech & Digital Display',
@@ -137,7 +118,7 @@ const FONT_FAMILIES: FontFamilySpec[] = [
     className: 'font-space-grotesk',
     fontFamilyCSS: "'Space Grotesk', sans-serif",
     googleFontsUrl: 'https://fonts.google.com/specimen/Space+Grotesk',
-    usageDescription: 'Derived from Space Mono but proportional. Retains tech quirks while providing fluid reading. Used for modern technology badges, interactive UI controls, and digital metrics.',
+    usageDescription: 'Proportional geometric sans with subtle technical quirks. Used for modern technology badges, interactive UI controls, and digital metrics.',
     whereUsed: [
       'Modern Tech Chips & Feature Badges',
       'Digital Metric Overlays',
@@ -328,7 +309,7 @@ const TYPE_SCALE: TypeScaleItem[] = [
   {
     token: 'EYEBROW / CATEGORY',
     name: 'Section Eyebrow Badges',
-    font: 'Inter / Space Mono',
+    font: 'Inter',
     desktopSpec: '10px / 15px (sm: 11px / 16px)',
     mobileSpec: '10px / 15px',
     weight: 'Light 300 / Medium 500',
@@ -348,18 +329,6 @@ const TYPE_SCALE: TypeScaleItem[] = [
     tailwindClass: 'text-[12px] px-2 py-0.5 sm:py-1 border border-white/[0.12] rounded uppercase tracking-wider text-white/40 font-light',
     role: 'Tags in ProjectCard: B2C MOBILE, IOS, ANDROID, DESIGN SYSTEMS',
     sample: 'DESIGN SYSTEMS'
-  },
-  {
-    token: 'MONO SPEC',
-    name: 'Technical Specs & Counters',
-    font: 'Space Mono',
-    desktopSpec: '11px / 15px',
-    mobileSpec: '10px / 14px',
-    weight: 'Regular 400',
-    tracking: '0.14em monospace',
-    tailwindClass: 'font-space-mono text-[10px] sm:text-[11px] leading-[15px] uppercase tracking-[0.14em] text-white/50',
-    role: 'Step counter 01 / 05, reading time 6 MIN, token annotations',
-    sample: 'HEIGHT 52 · RADIUS 16 · GAP 08'
   },
   {
     token: 'STAT NUMERAL',
@@ -413,12 +382,12 @@ export default function Typography() {
         <div className="flex items-center gap-4 mb-4">
           <Link 
             to="/ui-kit" 
-            className="text-[10px] uppercase tracking-[0.14em] text-white/40 hover:text-[#ff6900] transition-colors font-mono"
+            className="text-[10px] uppercase tracking-[0.14em] text-white/40 hover:text-[#ff6900] transition-colors font-sans"
           >
             ← BACK TO UI KIT
           </Link>
           <span className="text-white/20">/</span>
-          <span className="text-[10px] uppercase tracking-[0.14em] text-[#ff6900] font-mono">
+          <span className="text-[10px] uppercase tracking-[0.14em] text-[#ff6900] font-sans">
             02 / DESIGN SYSTEM REFERENCE
           </span>
           <div className="h-[1px] bg-white/[0.12] flex-grow hidden sm:block" />
@@ -435,7 +404,7 @@ export default function Typography() {
           </div>
 
           {copiedToken && (
-            <div className="shrink-0 bg-[#ff6900]/10 border border-[#ff6900]/40 text-[#ff6900] text-xs font-mono px-4 py-2 rounded-full flex items-center gap-2 animate-pulse">
+            <div className="shrink-0 bg-[#ff6900]/10 border border-[#ff6900]/40 text-[#ff6900] text-xs font-sans px-4 py-2 rounded-full flex items-center gap-2 animate-pulse">
               <Check size={14} /> Copied: {copiedToken}
             </div>
           )}
@@ -476,12 +445,12 @@ export default function Typography() {
         <div className="space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.08]">
             <p className="text-xs text-white/50 font-light">
-              <span className="text-[#ff6900] font-medium font-mono mr-2">FIGMA SYNC READY:</span>
+              <span className="text-[#ff6900] font-medium font-sans mr-2">FIGMA SYNC READY:</span>
               Этот борд в точности воспроизводит структуру карточки из вашей Figma, но теперь включает <span className="text-white font-medium">все семейств шрифтов</span> и <span className="text-white font-medium">все пропущенные уровни</span> (H3, H4, Quotes, Eyebrows, Specs, Buttons).
             </p>
             <button
-              onClick={() => copyToClipboard('https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=DM+Sans:ital,wght@0,100..1000;1,100..1000&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&family=Inter:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:ital,wght@0,400..700;1,400..700&display=swap', 'Google Fonts @import URL')}
-              className="text-xs font-mono px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/90 flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+              onClick={() => copyToClipboard('https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=DM+Sans:ital,wght@0,100..1000;1,100..1000&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&family=Inter:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@400..700&display=swap', 'Google Fonts @import URL')}
+              className="text-xs font-sans px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/90 flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
             >
               <Copy size={12} /> Copy All Google Fonts URL
             </button>
@@ -494,7 +463,7 @@ export default function Typography() {
 
             {/* Board Header (02 / UI KIT, Typography, System Reference) */}
             <div className="border-b border-white/[0.10] pb-8 mb-10">
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-white/40 mb-3">
+              <div className="flex items-center justify-between text-[11px] font-sans uppercase tracking-[0.14em] text-white/40 mb-3">
                 <span className="text-[#ff6900] font-semibold">02 / UI KIT</span>
                 <span>SYSTEM REFERENCE · 2026</span>
               </div>
@@ -502,7 +471,7 @@ export default function Typography() {
                 Typography
               </h2>
               <p className="text-white/60 text-base md:text-lg font-light font-inter max-w-3xl leading-relaxed">
-                <span className="text-white font-normal">DM Sans</span> carries editorial scale and character. <span className="text-white font-normal">Inter</span> keeps product interfaces neutral, compact and highly legible. <span className="text-[#ff6900] font-normal italic font-serif">Playfair Display</span> adds bespoke elegance. <span className="text-white font-normal italic font-hanken">Hanken Grotesk</span> powers editorial quotes. <span className="text-white font-normal font-space-mono">Space Mono</span> anchors technical specifications.
+                <span className="text-white font-normal">DM Sans</span> carries editorial scale and character. <span className="text-white font-normal">Inter</span> keeps product interfaces neutral, compact and highly legible. <span className="text-[#ff6900] font-normal italic font-serif">Playfair Display</span> adds bespoke elegance. <span className="text-white font-normal italic font-hanken">Hanken Grotesk</span> powers editorial quotes.
               </p>
             </div>
 
@@ -511,7 +480,7 @@ export default function Typography() {
               
               {/* 1. H0 Display */}
               <div className="space-y-3 group">
-                <div className="flex justify-between items-center text-[11px] font-mono text-white/40">
+                <div className="flex justify-between items-center text-[11px] font-sans text-white/40">
                   <span className="text-[#ff6900] font-semibold uppercase">H0 / 88 · 80 / EXTRABOLD</span>
                   <button 
                     onClick={() => copyToClipboard('text-[44px] md:text-[72px] xl:text-[88px] leading-[44px] md:leading-[72px] xl:leading-[80px] font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-2px] xl:tracking-[-3.5px]', 'H0 Tailwind Class')}
@@ -523,14 +492,14 @@ export default function Typography() {
                 <div className="text-[40px] sm:text-[60px] md:text-[88px] leading-[1.0] md:leading-[80px] font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-3.5px] text-white relative isolate">
                   <span className="relative z-20 text-white">Systems that feel </span><span className="font-serif italic font-light text-[#ff6900] tracking-[-1px] xl:tracking-[-2px] glow-orange-italic relative z-[1]">alive.</span>
                 </div>
-                <p className="text-xs text-white/40 font-mono">Mobile: 44px / 44px · Tablet: 72px / 72px · Desktop: 88px / 80px</p>
+                <p className="text-xs text-white/40 font-sans">Mobile: 44px / 44px · Tablet: 72px / 72px · Desktop: 88px / 80px</p>
               </div>
 
               <div className="h-[1px] bg-white/[0.08]" />
 
               {/* 2. H1 Heading */}
               <div className="space-y-3 group">
-                <div className="flex justify-between items-center text-[11px] font-mono text-white/40">
+                <div className="flex justify-between items-center text-[11px] font-sans text-white/40">
                   <span className="text-[#ff6900] font-semibold uppercase">H1 / 72 · 72 / EXTRABOLD</span>
                   <button 
                     onClick={() => copyToClipboard('text-[44px] md:text-[72px] font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-2px]', 'H1 Tailwind Class')}
@@ -542,14 +511,14 @@ export default function Typography() {
                 <div className="text-[34px] sm:text-[50px] md:text-[72px] leading-[1.0] md:leading-[72px] font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-2px] text-white">
                   Contact Me
                 </div>
-                <p className="text-xs text-white/40 font-mono">Mobile: 44px / 44px · Desktop: 72px / 72px</p>
+                <p className="text-xs text-white/40 font-sans">Mobile: 44px / 44px · Desktop: 72px / 72px</p>
               </div>
 
               <div className="h-[1px] bg-white/[0.08]" />
 
               {/* 3. H2 Heading */}
               <div className="space-y-3 group">
-                <div className="flex justify-between items-center text-[11px] font-mono text-white/40">
+                <div className="flex justify-between items-center text-[11px] font-sans text-white/40">
                   <span className="text-[#ff6900] font-semibold uppercase">H2 / 56 · 56 / BOLD</span>
                   <button 
                     onClick={() => copyToClipboard('text-[36px] md:text-[56px] font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-2px] leading-[40px] md:leading-[56px]', 'H2 Tailwind Class')}
@@ -561,14 +530,14 @@ export default function Typography() {
                 <div className="text-[28px] sm:text-[40px] md:text-[56px] leading-[1.0] md:leading-[56px] font-dm-sans font-bold tracking-[-0.5px] md:tracking-[-1.5px] text-white">
                   A precise dialogue
                 </div>
-                <p className="text-xs text-white/40 font-mono">Mobile: 36px / 40px · Desktop: 56px / 56px</p>
+                <p className="text-xs text-white/40 font-sans">Mobile: 36px / 40px · Desktop: 56px / 56px</p>
               </div>
 
               <div className="h-[1px] bg-white/[0.08]" />
 
               {/* 4. H3 Card Title (Added tier) */}
               <div className="space-y-3 group">
-                <div className="flex justify-between items-center text-[11px] font-mono text-white/40">
+                <div className="flex justify-between items-center text-[11px] font-sans text-white/40">
                   <span className="text-[#ff6900] font-semibold uppercase">H3 / 32 · 38 / BOLD</span>
                   <button 
                     onClick={() => copyToClipboard('text-2xl sm:text-[32px] sm:leading-tight font-dm-sans font-bold tracking-[-0.2px] sm:tracking-[-1px]', 'H3 Tailwind Class')}
@@ -580,14 +549,14 @@ export default function Typography() {
                 <div className="text-[24px] sm:text-[32px] leading-[32px] sm:leading-[38px] font-dm-sans font-bold tracking-[-0.2px] sm:tracking-[-1px] text-white">
                   Erwin Data Modeler by Quest
                 </div>
-                <p className="text-xs text-white/40 font-mono">Mobile: 24px / 32px · Desktop: 32px / 38px</p>
+                <p className="text-xs text-white/40 font-sans">Mobile: 24px / 32px · Desktop: 32px / 38px</p>
               </div>
 
               <div className="h-[1px] bg-white/[0.08]" />
 
               {/* 5. H4 Accordion / Subtitle (Added tier) */}
               <div className="space-y-3 group">
-                <div className="flex justify-between items-center text-[11px] font-mono text-white/40">
+                <div className="flex justify-between items-center text-[11px] font-sans text-white/40">
                   <span className="text-[#ff6900] font-semibold uppercase">H4 / 20 · 28 (MOBILE: 18 · 22) / SEMIBOLD</span>
                   <button 
                     onClick={() => copyToClipboard('text-[18px] md:text-[20px] font-semibold tracking-normal leading-[22px] md:leading-[28px]', 'H4 Tailwind Class')}
@@ -599,14 +568,14 @@ export default function Typography() {
                 <div className="text-[18px] md:text-[20px] leading-[22px] md:leading-[28px] font-dm-sans font-semibold text-[#f5f5f5]">
                   How quickly can we start the project and what are your rates?
                 </div>
-                <p className="text-xs text-white/40 font-mono">Mobile: 18px / 22px · Desktop: 20px / 28px</p>
+                <p className="text-xs text-white/40 font-sans">Mobile: 18px / 22px · Desktop: 20px / 28px</p>
               </div>
 
               <div className="h-[1px] bg-white/[0.08]" />
 
               {/* 6. Hero Subtitle / Lead */}
               <div className="space-y-3 group">
-                <div className="flex justify-between items-center text-[11px] font-mono text-white/40">
+                <div className="flex justify-between items-center text-[11px] font-sans text-white/40">
                   <span className="text-[#ff6900] font-semibold uppercase">HERO SUBTITLE / 20 · 28 / LIGHT</span>
                   <button 
                     onClick={() => copyToClipboard('text-[20px] leading-[28px] text-white/60 font-light font-inter', 'Subtitle Tailwind Class')}
@@ -618,14 +587,14 @@ export default function Typography() {
                 <p className="text-[20px] leading-[28px] font-inter font-light text-white/60 max-w-4xl">
                   Tell me what you are building, and where you want it to go.
                 </p>
-                <p className="text-xs text-white/40 font-mono">Mobile & Desktop: 20px / 28px · font-light</p>
+                <p className="text-xs text-white/40 font-sans">Mobile & Desktop: 20px / 28px · font-light</p>
               </div>
 
               <div className="h-[1px] bg-white/[0.08]" />
 
               {/* 7. Editorial Testimonial Quote (Hanken Grotesk) */}
               <div className="space-y-3 group">
-                <div className="flex justify-between items-center text-[11px] font-mono text-white/40">
+                <div className="flex justify-between items-center text-[11px] font-sans text-white/40">
                   <span className="text-[#ff6900] font-semibold uppercase">QUOTE / HANKEN GROTESK 20 · 28 / LIGHT ITALIC</span>
                   <button 
                     onClick={() => copyToClipboard('font-hanken text-[18px] sm:text-[20px] leading-[26px] sm:leading-[28px] italic font-light', 'Quote Tailwind Class')}
@@ -637,7 +606,7 @@ export default function Typography() {
                 <p className="font-hanken text-[18px] sm:text-[20px] leading-[26px] sm:leading-[28px] italic font-light text-white/90 max-w-4xl">
                   “Igor redesigned critical workflows that drastically sped up delivery across our engineering and product teams.”
                 </p>
-                <p className="text-xs text-white/40 font-mono">Font: Hanken Grotesk · Mobile: 18px / 26px · Desktop: 20px / 28px</p>
+                <p className="text-xs text-white/40 font-sans">Font: Hanken Grotesk · Mobile: 18px / 26px · Desktop: 20px / 28px</p>
               </div>
 
               <div className="h-[1px] bg-white/[0.08]" />
@@ -647,40 +616,29 @@ export default function Typography() {
                 
                 {/* Eyebrow */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/40 block">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-white/40 block">
                     EYEBROW / INTER 10-11 MEDIUM
                   </span>
                   <span className="text-[10px] sm:text-[11px] leading-[15px] font-medium tracking-[0.14em] uppercase text-[#ff6900] block">
                     GET IN TOUCH
                   </span>
-                  <p className="text-[11px] text-white/40 font-mono">Letter-spacing: 0.14em</p>
+                  <p className="text-[11px] text-white/40 font-sans">Letter-spacing: 0.14em</p>
                 </div>
 
                 {/* Body Regular */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/40 block">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-white/40 block">
                     BODY / INTER 15 REGULAR
                   </span>
                   <p className="text-[15px] leading-[24px] text-white/80 font-light font-inter">
                     Interface copy is calm, direct and built for long-form clarity across dark surfaces.
                   </p>
-                  <p className="text-[11px] text-white/40 font-mono">Line-height: 24px</p>
-                </div>
-
-                {/* Mono Spec */}
-                <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/40 block">
-                    MONO SPEC / SPACE MONO 11
-                  </span>
-                  <p className="font-space-mono text-[11px] leading-[16px] text-white/70 uppercase tracking-[0.14em]">
-                    HEIGHT 52 · RADIUS 16 · GAP 08
-                  </p>
-                  <p className="text-[11px] text-white/40 font-mono">Fixed-width tabular digits</p>
+                  <p className="text-[11px] text-white/40 font-sans">Line-height: 24px</p>
                 </div>
 
                 {/* Tag & Chip */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/40 block">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-white/40 block">
                     TAG / INTER 12 UPPERCASE
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -723,24 +681,24 @@ export default function Typography() {
                 {/* Header Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center font-mono text-xs text-[#ff6900]">
+                    <span className="w-8 h-8 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center font-sans text-xs text-[#ff6900]">
                       0{idx + 1}
                     </span>
                     <div>
                       <div className="flex items-center gap-3">
                         <h3 className="text-2xl font-bold text-white">{f.name}</h3>
-                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#ff6900]/10 text-[#ff6900] border border-[#ff6900]/30 font-mono">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#ff6900]/10 text-[#ff6900] border border-[#ff6900]/30 font-sans">
                           {f.role}
                         </span>
                       </div>
-                      <p className="text-xs text-white/40 font-mono mt-0.5">{f.category}</p>
+                      <p className="text-xs text-white/40 font-sans mt-0.5">{f.category}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => copyToClipboard(`font-family: ${f.fontFamilyCSS};`, `${f.name} CSS`)}
-                      className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white/80 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-sans text-white/80 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Copy size={12} /> {f.className}
                     </button>
@@ -766,28 +724,28 @@ export default function Typography() {
                   <div className={`${f.className} text-base sm:text-lg text-white/40 tracking-wider space-y-1`}>
                     <div>ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
                     <div>abcdefghijklmnopqrstuvwxyz</div>
-                    <div className="font-mono text-sm text-white/30">0123456789 — / · % + & $ # @ → ←</div>
+                    <div className="font-sans text-sm text-white/30">0123456789 — / · % + & $ # @ → ←</div>
                   </div>
                 </div>
 
                 {/* Spec Footprint Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-white/[0.08] text-xs">
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/40 block mb-1">
+                    <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-white/40 block mb-1">
                       Available Weights
                     </span>
                     <p className="text-white/80 font-inter">{f.weights}</p>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/40 block mb-1">
+                    <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-white/40 block mb-1">
                       Typographic Characteristics
                     </span>
                     <p className="text-white/70 font-inter leading-relaxed">{f.features}</p>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/40 block mb-1">
+                    <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-white/40 block mb-1">
                       Where Used in Portfolio
                     </span>
                     <ul className="text-white/60 space-y-1">
@@ -821,7 +779,7 @@ export default function Typography() {
                 Все 15 уровней шрифтовой иерархии с точными значениями размера шрифта, интерлиньяжа, трекинга и Tailwind-классов для Desktop и Mobile.
               </p>
             </div>
-            <span className="text-xs font-mono text-[#ff6900] bg-[#ff6900]/10 px-3 py-1.5 rounded-full border border-[#ff6900]/20 self-start sm:self-auto">
+            <span className="text-xs font-sans text-[#ff6900] bg-[#ff6900]/10 px-3 py-1.5 rounded-full border border-[#ff6900]/20 self-start sm:self-auto">
               15 Active Scale Tiers
             </span>
           </div>
@@ -835,15 +793,15 @@ export default function Typography() {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
                   {/* Token & Font Label */}
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono font-bold text-[#ff6900] bg-[#ff6900]/10 px-2.5 py-1 rounded-lg border border-[#ff6900]/25">
+                    <span className="text-xs font-sans font-bold text-[#ff6900] bg-[#ff6900]/10 px-2.5 py-1 rounded-lg border border-[#ff6900]/25">
                       {item.token}
                     </span>
                     <h3 className="text-base font-bold text-white">{item.name}</h3>
-                    <span className="text-xs text-white/40 font-mono hidden sm:inline-block">· {item.font}</span>
+                    <span className="text-xs text-white/40 font-sans hidden sm:inline-block">· {item.font}</span>
                   </div>
 
                   {/* Desktop vs Mobile Specs Chips */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-sans">
                     <div className="px-2.5 py-1 rounded bg-white/5 border border-white/10 text-white/80">
                       <span className="text-white/40 mr-1">Desktop:</span> {item.desktopSpec}
                     </div>
@@ -873,7 +831,7 @@ export default function Typography() {
                 {/* Meta explanation */}
                 <div className="mt-3 pt-3 border-t border-white/[0.05] flex flex-col sm:flex-row sm:items-center justify-between text-xs text-white/40 gap-2">
                   <span><strong className="text-white/60 font-medium">Use case:</strong> {item.role}</span>
-                  <span className="font-mono text-[11px]"><strong className="text-white/60">Tracking:</strong> {item.tracking}</span>
+                  <span className="font-sans text-[11px]"><strong className="text-white/60">Tracking:</strong> {item.tracking}</span>
                 </div>
               </div>
             ))}
@@ -899,13 +857,13 @@ export default function Typography() {
             
             {/* Left Column: Controls Panel */}
             <div className="lg:col-span-4 p-6 rounded-2xl bg-[#0a0a0c] border border-white/[0.12] space-y-6">
-              <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#ff6900] block">
+              <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-[#ff6900] block">
                 TYPOGRAPHY CONTROLS
               </span>
 
               {/* Font Family Selector */}
               <div className="space-y-2">
-                <label className="text-xs font-mono text-white/70 block">Font Family</label>
+                <label className="text-xs font-sans text-white/70 block">Font Family</label>
                 <select
                   value={testFont}
                   onChange={(e) => setTestFont(e.target.value)}
@@ -915,7 +873,6 @@ export default function Typography() {
                   <option value="font-inter" className="bg-[#141414]">Inter (UI & Body Copy)</option>
                   <option value="font-playfair" className="bg-[#141414]">Playfair Display (Serif Accent)</option>
                   <option value="font-hanken" className="bg-[#141414]">Hanken Grotesk (Testimonial Quote)</option>
-                  <option value="font-space-mono" className="bg-[#141414]">Space Mono (Specs & Counters)</option>
                   <option value="font-space-grotesk" className="bg-[#141414]">Space Grotesk (Tech Badges)</option>
                   <option value="font-archivo" className="bg-[#141414]">Archivo (Heavy Display)</option>
                 </select>
@@ -923,7 +880,7 @@ export default function Typography() {
 
               {/* Font Weight */}
               <div className="space-y-2">
-                <label className="text-xs font-mono text-white/70 block">Font Weight</label>
+                <label className="text-xs font-sans text-white/70 block">Font Weight</label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { label: 'Light 300', val: 'font-light' },
@@ -936,7 +893,7 @@ export default function Typography() {
                     <button
                       key={w.val}
                       onClick={() => setTestWeight(w.val)}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-sans transition-all cursor-pointer ${
                         testWeight === w.val 
                           ? 'bg-[#ff6900] text-white' 
                           : 'bg-white/5 text-white/60 hover:text-white'
@@ -950,7 +907,7 @@ export default function Typography() {
 
               {/* Font Size Slider */}
               <div className="space-y-2">
-                <div className="flex justify-between text-xs font-mono">
+                <div className="flex justify-between text-xs font-sans">
                   <span className="text-white/70">Font Size:</span>
                   <span className="text-[#ff6900] font-bold">{testSize}px</span>
                 </div>
@@ -970,7 +927,7 @@ export default function Typography() {
 
               {/* Line Height Slider */}
               <div className="space-y-2">
-                <div className="flex justify-between text-xs font-mono">
+                <div className="flex justify-between text-xs font-sans">
                   <span className="text-white/70">Line Height:</span>
                   <span className="text-[#ff6900] font-bold">{testLineHeight}px</span>
                 </div>
@@ -986,7 +943,7 @@ export default function Typography() {
 
               {/* Tracking / Letter Spacing */}
               <div className="space-y-2">
-                <label className="text-xs font-mono text-white/70 block">Letter Spacing (Tracking)</label>
+                <label className="text-xs font-sans text-white/70 block">Letter Spacing (Tracking)</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { label: '-2px', val: '-2px' },
@@ -999,7 +956,7 @@ export default function Typography() {
                     <button
                       key={t.val}
                       onClick={() => setTestTracking(t.val)}
-                      className={`px-2 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
+                      className={`px-2 py-1.5 rounded-lg text-xs font-sans transition-all cursor-pointer ${
                         testTracking === t.val 
                           ? 'bg-[#ff6900] text-white' 
                           : 'bg-white/5 text-white/60 hover:text-white'
@@ -1013,10 +970,10 @@ export default function Typography() {
 
               {/* Italic Toggle */}
               <div className="flex items-center justify-between pt-2">
-                <span className="text-xs font-mono text-white/70">Italic Style:</span>
+                <span className="text-xs font-sans text-white/70">Italic Style:</span>
                 <button
                   onClick={() => setTestItalic(!testItalic)}
-                  className={`px-3 py-1 rounded-full text-xs font-mono transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-xs font-sans transition-colors cursor-pointer ${
                     testItalic ? 'bg-[#ff6900] text-white' : 'bg-white/10 text-white/50'
                   }`}
                 >
@@ -1030,7 +987,7 @@ export default function Typography() {
             <div className="lg:col-span-8 space-y-6">
               <div className="p-8 rounded-2xl bg-[#0a0a0c] border border-white/[0.12] min-h-[460px] flex flex-col justify-between">
                 <div>
-                  <div className="flex justify-between items-center text-xs font-mono text-white/40 pb-4 border-b border-white/[0.08] mb-6">
+                  <div className="flex justify-between items-center text-xs font-sans text-white/40 pb-4 border-b border-white/[0.08] mb-6">
                     <span className="text-[#ff6900]">LIVE SPECIMEN CANVAS</span>
                     <span>{testSize}px / {testLineHeight}px · Tracking: {testTracking}</span>
                   </div>
@@ -1052,12 +1009,12 @@ export default function Typography() {
 
                 {/* Generated CSS / Tailwind snippet */}
                 <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="font-mono text-xs text-white/50 truncate">
+                  <div className="font-sans text-xs text-white/50 truncate">
                     <span className="text-white/80">CSS:</span> font-family: {testFont.replace('font-', '')}; font-size: {testSize}px; line-height: {testLineHeight}px; letter-spacing: {testTracking};
                   </div>
                   <button
                     onClick={() => copyToClipboard(`font-size: ${testSize}px; line-height: ${testLineHeight}px; letter-spacing: ${testTracking};`, 'Spec CSS')}
-                    className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-mono text-white flex items-center gap-2 shrink-0 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-sans text-white flex items-center gap-2 shrink-0 transition-colors cursor-pointer"
                   >
                     <Copy size={13} /> Copy Spec CSS
                   </button>
@@ -1070,7 +1027,7 @@ export default function Typography() {
       )}
 
       {/* Footer Navigation */}
-      <div className="mt-20 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-white/40">
+      <div className="mt-20 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-sans text-white/40">
         <div>
           <span>PORTFOLIO DESIGN SYSTEM · TYPOGRAPHY TOKENS</span>
         </div>
