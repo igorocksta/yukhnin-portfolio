@@ -149,7 +149,7 @@ export default function Home() {
               </div>
               
               {/* Right Column / Below on Tablets: Key Details */}
-              <div className="flex-1 w-full text-left relative min-h-[420px] sm:min-h-[310px] md:min-h-[270px] lg:min-h-[250px] xl:min-h-[248px] flex flex-col justify-start xl:justify-center">
+              <div className="flex-1 w-full text-left relative min-h-0 xl:min-h-[248px] flex flex-col justify-start xl:justify-center">
                 <div className="w-full">
                   <AnimatePresence mode="wait">
                     <motion.div 
@@ -199,7 +199,7 @@ export default function Home() {
             </div>
 
             {/* Slider Controls with Divider spanning to the right */}
-            <div className="flex flex-row items-center gap-3 mt-10 w-full">
+            <div className="flex flex-row items-center gap-3 mt-6 sm:mt-8 xl:mt-10 w-full">
               <button 
                 onClick={() => {
                   setTestimonialIdx((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));

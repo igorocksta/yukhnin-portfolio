@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useEffect } from 'react';
 import { TextReveal, EyebrowReveal, wordReveal } from '../components/TextReveal';
 import PhotoCarousel from '../components/PhotoCarousel';
+import CertificateCarousel from '../components/CertificateCarousel';
 import PageSEO from '../components/PageSEO';
 import { usePageTransition } from '../context/PageTransitionContext';
 
@@ -318,7 +319,33 @@ export default function About() {
           className="hidden md:block w-full border-t border-white/[0.12] mb-16 md:mb-24" 
         />
 
-        {/* Section 3: Outside of Work */}
+        {/* Section 3: Certificates */}
+        <section className="mb-16 md:mb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit lg:pt-[4px]">
+              <EyebrowReveal text="Recent Certificates" delay={0.05} />
+              <h2 className="text-[36px] md:text-4xl font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-0.5px] text-white leading-[40px] md:leading-tight flex flex-wrap">
+                <TextReveal text="Credentials & continuous learning" delay={0.2} wrapperClassName="inline-flex w-full" className="tracking-[-0.5px] md:tracking-[-0.5px]" />
+              </h2>
+            </div>
+
+            <div className="lg:col-span-8 min-w-0">
+              <CertificateCarousel />
+            </div>
+          </div>
+        </section>
+
+        {/* Divider (Hidden on mobile) */}
+        <motion.div 
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true }}
+          style={{ transformOrigin: "left" }}
+          className="hidden md:block w-full border-t border-white/[0.12] mb-16 md:mb-24" 
+        />
+
+        {/* Section 4: Outside of Work */}
         <section className="mb-0">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-8 md:mb-12 lg:mb-[104px]">
             <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit lg:pt-[4px]">
