@@ -1,6 +1,7 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { Award } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'motion/react';
+import { Award, ArrowUpRight, X } from 'lucide-react';
 
 export interface CertificateCardItem {
   id: string;
@@ -15,19 +16,23 @@ export interface CertificateCardItem {
 export const DEFAULT_CERTIFICATES: CertificateCardItem[] = [
   {
     id: 'certificate-1',
-    title: 'Certificate Title 01',
-    issuer: 'Issuing Organization · Year',
+    image: '/Certificates/182804170.png',
+    title: 'Business Leadership Course',
+    issuer: 'iampm.club · IAM.Leader',
+    year: '2026',
     description:
-      'Add a short two-line note describing the certification focus, completed coursework, and key takeaways.',
-    alt: 'Certificate 01',
+      'Equivalent of 16 professional units — Motivation, Team Coaching, Interpersonal Coaching, Emotional Intelligence.',
+    alt: 'Business Leadership Course certificate — Igor Yukhnin, iampm.club',
   },
   {
     id: 'certificate-2',
-    title: 'Certificate Title 02',
-    issuer: 'Issuing Organization · Year',
+    image: '/Certificates/Sert_PM.png',
+    title: 'IT Product Management Course',
+    issuer: 'iampm.club · ProductMan',
+    year: '2024',
     description:
-      'Add a short two-line note describing the certification focus, completed coursework, and key takeaways.',
-    alt: 'Certificate 02',
+      'Equivalent of 21 professional units — Marketing, Design Thinking, UX Research, MVP Building, Business Modeling, Customer Development.',
+    alt: 'IT Product Management Course certificate — Igor Yukhnin, iampm.club',
   },
 ];
 
@@ -38,130 +43,211 @@ interface CertificateCarouselProps {
 export default function CertificateCarousel({
   certificates = DEFAULT_CERTIFICATES,
 }: CertificateCarouselProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [dragConstraint, setDragConstraint] = useState<number>(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const sliderCertificates = certificates.filter((c) => Boolean(c.image));
+  const isModalOpen = selectedIndex !== null && sliderCertificates.length > 0;
+  const activeCertificate = isModalOpen ? sliderCertificates[selectedIndex] : null;
+
+  const handlePrev = () => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev - 1 + sliderCertificates.length) % sliderCertificates.length
+    );
+  };
+
+  const handleNext = () => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev + 1) % sliderCertificates.length
+    );
+  };
 
   useEffect(() => {
-    const updateConstraints = () => {
-      if (containerRef.current && trackRef.current) {
-        const containerWidth = containerRef.current.offsetWidth;
-        const trackWidth = trackRef.current.scrollWidth;
-        const maxScroll = Math.min(0, containerWidth - trackWidth);
-        setDragConstraint(maxScroll);
+    if (!isModalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedIndex(null);
+      if (sliderCertificates.length > 1) {
+        if (e.key === 'ArrowLeft') handlePrev();
+        if (e.key === 'ArrowRight') handleNext();
       }
     };
 
-    updateConstraints();
-    const timer = setTimeout(updateConstraints, 100);
-    window.addEventListener('resize', updateConstraints);
+    window.addEventListener('keydown', onKeyDown);
     return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateConstraints);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [certificates]);
+  }, [isModalOpen, sliderCertificates.length]);
 
   return (
-    <div
-      ref={containerRef}
-      className="w-full overflow-hidden select-none cursor-grab active:cursor-grabbing pt-0 pb-0"
-      data-draggable="true"
-    >
-      <motion.div
-        ref={trackRef}
-        drag="x"
-        dragConstraints={{ right: 0, left: dragConstraint }}
-        dragElastic={0.15}
-        dragTransition={{ bounceStiffness: 350, bounceDamping: 28, power: 0.25 }}
-        whileTap={{ cursor: 'grabbing' }}
-        className="flex gap-4 items-start w-max px-0.5"
-      >
-        {certificates.map((item, index) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.7,
-              delay: Math.min(index * 0.08, 0.4),
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="w-[280px] sm:w-[380px] md:w-[440px] lg:w-[460px] xl:w-[500px] shrink-0 group"
-          >
-            {/* Certificate Visual Frame (4:3 Landscape) */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-[#0c0c0e] border border-white/[0.08] group-hover:border-white/[0.18] transition-colors duration-300">
-              {item.image ? (
-                <>
-                  <img
-                    src={item.image}
-                    alt={item.alt || item.title}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    className="w-full h-full object-cover select-none pointer-events-none"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                </>
-              ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                  {/* Subtle dot pattern */}
-                  <div className="absolute inset-0 pointer-events-none opacity-[0.03] overflow-hidden">
-                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <pattern
-                          id={`certDotGrid-${item.id}`}
-                          width="16"
-                          height="16"
-                          patternUnits="userSpaceOnUse"
-                        >
-                          <circle cx="2" cy="2" r="1" fill="currentColor" className="text-white" />
-                        </pattern>
-                      </defs>
-                      <rect width="100%" height="100%" fill={`url(#certDotGrid-${item.id})`} />
-                    </svg>
-                  </div>
+    <>
+      {/* Calm editorial index rows — keeps visual balance so the photo strip below stays the hero */}
+      <div className="w-full">
+        {certificates.map((item, index) => {
+          const sliderIdx = sliderCertificates.findIndex((c) => c.id === item.id);
+          const isInteractive = sliderIdx !== -1;
+          const RowTag = isInteractive ? 'button' : 'div';
+          const headingText = [item.title, item.issuer, item.year].filter(Boolean).join(' · ');
+          const isFirst = index === 0;
+          const isLast = index === certificates.length - 1;
 
-                  {/* Corner crosshairs */}
-                  <div className="absolute top-3 left-3 w-2 h-2 border-t border-l border-white/[0.14] pointer-events-none" />
-                  <div className="absolute top-3 right-3 w-2 h-2 border-t border-r border-white/[0.14] pointer-events-none" />
-                  <div className="absolute bottom-3 left-3 w-2 h-2 border-b border-l border-white/[0.14] pointer-events-none" />
-                  <div className="absolute bottom-3 right-3 w-2 h-2 border-b border-r border-white/[0.14] pointer-events-none" />
-
-                  <div className="w-11 h-11 rounded-full border border-white/[0.12] bg-white/[0.03] flex items-center justify-center text-white/45 group-hover:text-[#ff6900] group-hover:border-[#ff6900]/30 transition-colors duration-300 mb-3 relative z-10">
-                    <Award size={20} strokeWidth={1.5} />
-                  </div>
-                  <span className="text-[11px] font-sans tracking-[0.14em] uppercase text-white/45 group-hover:text-white/70 transition-colors duration-300 relative z-10">
-                    Certificate 0{index + 1} Placeholder
-                  </span>
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{
+                duration: 0.65,
+                delay: Math.min(index * 0.08, 0.32),
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className={!isLast ? 'border-b border-white/[0.08]' : ''}
+            >
+              <RowTag
+                type={isInteractive ? 'button' : undefined}
+                onClick={isInteractive ? () => setSelectedIndex(sliderIdx) : undefined}
+                aria-label={isInteractive ? `View ${item.title} certificate` : undefined}
+                className={`group w-full ${isFirst ? 'pt-0' : 'pt-6'} ${isLast ? 'pb-0' : 'pb-6'} flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ff6900] focus-visible:ring-inset ${
+                  isInteractive ? 'cursor-pointer' : ''
+                }`}
+              >
+                {/* Compact muted thumbnail (+20%, 8px grid: 136x96px, A4 1.416:1) */}
+                <div className="relative w-[136px] h-[96px] shrink-0 overflow-hidden rounded-[8px] bg-[#0c0c0e] after:content-[''] after:absolute after:inset-0 after:rounded-[8px] after:border after:border-white/[0.10] group-hover:after:border-white/[0.24] after:pointer-events-none after:transition-colors after:duration-200">
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.alt || item.title}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="w-full h-full object-cover scale-[1.01] opacity-80 saturate-[0.28] brightness-[0.86] group-hover:opacity-100 group-hover:saturate-100 group-hover:brightness-100 transition-all duration-300 select-none pointer-events-none"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-white/40 group-hover:text-[#ff6900] transition-colors duration-200">
+                      <Award size={20} strokeWidth={1.5} />
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
 
-            {/* Caption underneath certificate */}
-            <div className="mt-4 px-1">
-              <div className="flex items-baseline justify-between gap-3">
-                <h4 className="text-[15px] sm:text-[16px] leading-[22px] font-dm-sans font-medium text-[#f5f5f5] tracking-tight truncate">
-                  {item.title}
-                </h4>
-                {item.year && (
-                  <span className="text-[12px] leading-[16px] font-light text-white/40 shrink-0">
-                    {item.year}
+                {/* Single unified white heading matching Experience company title */}
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-[20px] leading-[28px] font-dm-sans font-bold text-white tracking-[0px] md:tracking-[-0.5px] transition-colors duration-200">
+                    {headingText}
+                  </h4>
+                  <p className="text-[14px] leading-[24px] font-light text-white/50 mt-2 max-w-[64ch]">
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* Subtle open-preview affordance (color change only, no motion) */}
+                {isInteractive && (
+                  <span
+                    aria-hidden="true"
+                    className="self-start sm:self-center w-10 h-10 rounded-full border border-white/[0.12] bg-white/[0.02] text-white/50 group-hover:border-[#ff6900]/60 group-hover:bg-[#ff6900]/10 group-hover:text-[#ff6900] flex items-center justify-center transition-colors duration-200 shrink-0"
+                  >
+                    <ArrowUpRight size={16} strokeWidth={1.75} />
                   </span>
                 )}
-              </div>
-              {item.issuer && (
-                <p className="text-[12px] sm:text-[13px] leading-[18px] font-light text-white/40 mt-0.5 truncate">
-                  {item.issuer}
-                </p>
-              )}
-              <p className="text-[14px] leading-[21px] font-light text-white/55 mt-2">
-                {item.description}
-              </p>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
+              </RowTag>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Lightbox Slider Modal (portaled above Navbar, matching Diploma viewer) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {isModalOpen && activeCertificate && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setSelectedIndex(null)}
+                className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative max-w-[min(820px,calc(54vh*1.4+48px))] w-full rounded-[16px] border border-white/[0.12] bg-[#0c0c0e] p-6 shadow-2xl flex flex-col"
+                >
+                  {/* Header bar aligned flush with the certificate card edges */}
+                  <div className="flex items-start justify-between gap-6 pb-6">
+                    <div className="min-w-0">
+                      <p className="text-[16px] leading-[24px] font-dm-sans font-medium text-[#f5f5f5]">
+                        {[activeCertificate.title, activeCertificate.issuer, activeCertificate.year]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </p>
+                      <p className="text-[14px] leading-[24px] text-white/50 font-light mt-1">
+                        {activeCertificate.description}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIndex(null)}
+                      aria-label="Close certificate preview"
+                      className="w-10 h-10 rounded-full border border-white/[0.14] bg-white/[0.04] text-white/75 hover:text-white hover:bg-white/[0.10] hover:border-white/30 flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ff6900]"
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+
+                  {/* Horizontal Certificate Slider matching exact A4 landscape ratio */}
+                  <div className="relative w-full aspect-[1.4/1] overflow-hidden rounded-[12px] bg-[#0c0c0e]">
+                    <div
+                      className="flex h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      style={{ transform: `translate3d(-${selectedIndex * 100}%, 0, 0)` }}
+                    >
+                      {sliderCertificates.map((cert) => (
+                        <div key={cert.id} className="w-full h-full shrink-0">
+                          <img
+                            src={cert.image}
+                            alt={cert.alt || cert.title}
+                            referrerPolicy="no-referrer"
+                            draggable={false}
+                            className="w-full h-full object-cover scale-[1.005] select-none"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Bottom-Left Numbered Controls (matching Diploma viewer & StatsStrip) */}
+                  {sliderCertificates.length > 1 && (
+                    <div className="flex items-center gap-3 pt-6">
+                      {sliderCertificates.map((cert, idx) => (
+                        <button
+                          key={cert.id}
+                          type="button"
+                          onClick={() => setSelectedIndex(idx)}
+                          aria-label={`View certificate ${idx + 1}`}
+                          className={`w-10 h-10 rounded-full flex items-center justify-center font-sans text-xs font-medium border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ff6900] ${
+                            selectedIndex === idx
+                              ? 'border-[#ff6900] bg-[#ff6900]/10 text-[#ff6900]'
+                              : 'border-white/[0.12] bg-transparent text-white/40 hover:border-white/30 hover:bg-white/5 hover:text-[#f9f9f9]'
+                          }`}
+                        >
+                          {idx + 1}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
+    </>
   );
 }

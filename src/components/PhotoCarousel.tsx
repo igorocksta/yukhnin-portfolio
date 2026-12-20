@@ -33,11 +33,11 @@ export const DEFAULT_PHOTOS: PhotoCardItem[] = [
     alt: 'Iceland. 2018',
   },
   {
-    id: 'photo-4',
-    image: '/Me-4.png',
-    title: 'Paris',
-    location: 'France. 2024',
-    alt: 'Paris, France. 2024',
+    id: 'photo-6',
+    image: '/Me-6.png',
+    title: 'Kharkiv',
+    location: 'Ukraine. 2021',
+    alt: 'Kharkiv, Ukraine. 2021',
   },
   {
     id: 'photo-5',
@@ -47,11 +47,11 @@ export const DEFAULT_PHOTOS: PhotoCardItem[] = [
     alt: 'Athabasca Glacier, Canada. 2025',
   },
   {
-    id: 'photo-6',
-    image: '/Me-6.png',
-    title: 'Kharkiv',
-    location: 'Ukraine. 2021',
-    alt: 'Kharkiv, Ukraine. 2021',
+    id: 'photo-4',
+    image: '/Me-4.png',
+    title: 'Paris',
+    location: 'France. 2024',
+    alt: 'Paris, France. 2024',
   },
 ];
 

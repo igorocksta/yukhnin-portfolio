@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { TextReveal, EyebrowReveal, wordReveal } from '../components/TextReveal';
 import PhotoCarousel from '../components/PhotoCarousel';
 import CertificateCarousel from '../components/CertificateCarousel';
+import SideFolder from '../components/SideFolder';
 import PageSEO from '../components/PageSEO';
 import { usePageTransition } from '../context/PageTransitionContext';
 
@@ -186,11 +187,17 @@ export default function About() {
         {/* Section 1: Story & Background */}
         <section className="mb-16 md:mb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-            <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit lg:pt-[4px]">
-              <EyebrowReveal text="Background" delay={0.05} />
-              <h2 className="text-[36px] md:text-4xl font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-0.5px] text-white leading-[40px] md:leading-tight flex flex-wrap max-w-[360px] md:max-w-[380px]">
-                <TextReveal text="Building things that matter" delay={0.2} wrapperClassName="inline-flex w-full" className="tracking-[-0.5px] md:tracking-[-0.5px]" />
-              </h2>
+            <div className="contents lg:col-span-4 lg:flex lg:flex-col lg:justify-between lg:gap-16 lg:pt-[4px]">
+              <div className="order-1 lg:order-none lg:sticky lg:top-32 h-fit">
+                <EyebrowReveal text="Background" delay={0.05} />
+                <h2 className="text-[36px] md:text-4xl font-dm-sans font-extrabold tracking-[-0.5px] md:tracking-[-0.5px] text-white leading-[40px] md:leading-tight flex flex-wrap max-w-[360px] md:max-w-[380px]">
+                  <TextReveal text="Building things that matter" delay={0.2} wrapperClassName="inline-flex w-full" className="tracking-[-0.5px] md:tracking-[-0.5px]" />
+                </h2>
+              </div>
+
+              <div className="order-3 lg:order-none mt-4 lg:mt-0 w-full max-w-[290px] sm:max-w-[320px] lg:max-w-[340px]">
+                <SideFolder caption="Education & Diplomas" />
+              </div>
             </div>
 
             <motion.div 
@@ -198,7 +205,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.85, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-8 space-y-6 text-[20px] leading-[28px] text-white/60 font-light"
+              className="order-2 lg:order-none lg:col-span-8 space-y-6 text-[20px] leading-[28px] text-white/60 font-light"
             >
               <p>
                 I'm a product designer with an architectural background and a passion for building products that solve real business problems.
