@@ -138,7 +138,7 @@ export default function CertificateCarousel({
                   <h4 className="text-[20px] leading-[28px] font-dm-sans font-bold text-white tracking-[0px] md:tracking-[-0.5px] transition-colors duration-200">
                     {headingText}
                   </h4>
-                  <p className="text-[14px] leading-[24px] font-light text-white/50 mt-2 max-w-[64ch]">
+                  <p className="text-[15px] leading-[22px] font-light text-white/50 mt-2 max-w-[64ch]">
                     {item.description}
                   </p>
                 </div>
@@ -187,7 +187,7 @@ export default function CertificateCarousel({
                           .filter(Boolean)
                           .join(' · ')}
                       </p>
-                      <p className="text-[14px] leading-[24px] text-white/50 font-light mt-1">
+                      <p className="text-[14px] leading-[20px] text-white/50 font-light mt-1">
                         {activeCertificate.description}
                       </p>
                     </div>

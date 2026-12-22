@@ -218,7 +218,7 @@ export function SideFolder({
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-[min(820px,calc(54vh*1.414+48px))] w-full rounded-2xl border border-white/[0.12] bg-[#0c0c0e] p-6 shadow-2xl flex flex-col"
+              className="relative max-w-[min(774px,calc(59vh*1.414+48px))] w-full rounded-2xl border border-white/[0.12] bg-[#0c0c0e] p-6 shadow-2xl flex flex-col"
             >
               {/* Header bar aligned flush with the diploma card edges */}
               <div className="flex items-start justify-between gap-6 pb-6">
@@ -226,8 +226,14 @@ export function SideFolder({
                   <p className="text-base sm:text-lg font-dm-sans font-semibold text-white">
                     {activeDiploma.title}
                   </p>
-                  <p className="text-xs sm:text-sm text-white/45 font-light mt-0.5 leading-snug">
-                    {[activeDiploma.subtitle, activeDiploma.year].filter(Boolean).join(' · ')}
+                  <p className="text-xs sm:text-sm text-white/45 font-light mt-0.5 leading-[20px]">
+                    {activeDiploma.subtitle}
+                    {activeDiploma.year && (
+                      <>
+                        {activeDiploma.subtitle ? ' · ' : ''}
+                        <span className="whitespace-nowrap">{activeDiploma.year}</span>
+                      </>
+                    )}
                   </p>
                 </div>
 
